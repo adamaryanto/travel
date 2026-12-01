@@ -11,17 +11,20 @@ class AccountController extends Controller
 {
     public function index()
     {
-        return view('admin.accounts', [
+        return view('admin.accounts.index', [
             'users' => User::orderBy('id')->get(),
-            'editing' => null,
         ]);
+    }
+
+    public function create()
+    {
+        return view('admin.accounts.create');
     }
 
     public function edit(User $user)
     {
-        return view('admin.accounts', [
-            'users' => User::orderBy('id')->get(),
-            'editing' => $user,
+        return view('admin.accounts.edit', [
+            'user' => $user,
         ]);
     }
 

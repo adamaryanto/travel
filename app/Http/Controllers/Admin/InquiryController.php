@@ -8,11 +8,24 @@ use Illuminate\Http\Request;
 
 class InquiryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $inquiries = Inquiry::with('package')->latest()->paginate(20);
+        $q = trim((string) $request->input('q', ''));
 
-        return view('admin.inquiries.index', compact('inquiries'));
+        $query = Inquiry::with('package')->latest();
+
+        if ($q !== '') {
+            $query->where(function ($w) use ($q) {
+                $w->where('name', 'like', "%{$q}%")
+                    ->orWhere('email', 'like', "%{$q}%")
+                    ->orWhere('phone', 'like', "%{$q}%")
+                    ->orWhereHas('package', fn ($p) => $p->where('name', 'like', "%{$q}%"));
+            });
+        }
+
+        $inquiries = $query->paginate(20)->withQueryString();
+
+        return view('admin.inquiries.index', compact('inquiries', 'q'));
     }
 
     public function show(Inquiry $inquiry)

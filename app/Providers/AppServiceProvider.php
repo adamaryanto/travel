@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Inquiry;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -34,5 +35,17 @@ class AppServiceProvider extends ServiceProvider
         }
 
         View::share('landing', array_replace_recursive(config('landing', []), $stored));
+
+        // Lonceng di topbar admin: jumlah inquiry baru (status "baru").
+        // Dipakai layout admin di semua halaman, jadi dihitung di sini.
+        View::composer('layouts.admin', function ($view) {
+            $count = 0;
+
+            if (auth()->check() && Schema::hasTable('inquiries')) {
+                $count = Inquiry::where('status', Inquiry::STATUS_BARU)->count();
+            }
+
+            $view->with('adminNewInquiryCount', $count);
+        });
     }
 }

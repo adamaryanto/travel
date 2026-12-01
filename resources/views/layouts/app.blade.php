@@ -45,6 +45,12 @@
                     <button type="button" class="lang-btn rounded-full px-3 py-1.5 uppercase transition {{ $locale === 'id' ? 'bg-white text-ink shadow-sm' : ($isHome ? 'text-white/80 hover:text-white' : 'text-ink/60 hover:text-ink') }}" data-lang="id" aria-pressed="{{ $locale === 'id' ? 'true' : 'false' }}">ID</button>
                     <button type="button" class="lang-btn rounded-full px-3 py-1.5 uppercase transition {{ $locale === 'en' ? 'bg-white text-ink shadow-sm' : ($isHome ? 'text-white/80 hover:text-white' : 'text-ink/60 hover:text-ink') }}" data-lang="en" aria-pressed="{{ $locale === 'en' ? 'true' : 'false' }}">EN</button>
                 </div>
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold {{ $isHome ? 'bg-white text-ink hover:bg-sand' : 'bg-coral text-white hover:brightness-95' }}">{{ __('Dashboard') }}</a>
+                @else
+                    <a href="{{ route('admin.login') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold border {{ $isHome ? 'border-white/60 text-white hover:bg-white/10' : 'border-ink/15 text-ink hover:bg-sand' }}">{{ __('Login') }}</a>
+                    <a href="{{ route('register') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold {{ $isHome ? 'bg-white text-ink hover:bg-sand' : 'bg-sea text-white hover:brightness-95' }}">{{ __('Daftar') }}</a>
+                @endauth
                 <a href="{{ route('inquiry.create') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold {{ $isHome ? 'bg-white text-ink hover:bg-sand' : 'bg-coral text-white hover:brightness-95' }}">{{ __('Kontak') }}</a>
             </div>
 
@@ -58,6 +64,12 @@
             <a href="{{ route('packages.index') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Paket Wisata') }}</a>
             <a href="{{ route('destinations') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Destinasi') }}</a>
             <a href="{{ route('inquiry.create') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Kontak') }}</a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Dashboard') }}</a>
+            @else
+                <a href="{{ route('admin.login') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Login') }}</a>
+                <a href="{{ route('register') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Daftar') }}</a>
+            @endauth
             <div class="px-3 pt-3">
                 <div role="group" aria-label="Bahasa" class="inline-flex rounded-full p-1 text-xs font-bold bg-ink/5">
                     <button type="button" class="lang-btn rounded-full px-3 py-1.5 uppercase transition {{ $locale === 'id' ? 'bg-white text-ink shadow-sm' : 'text-ink/60 hover:text-ink' }}" data-lang="id" aria-pressed="{{ $locale === 'id' ? 'true' : 'false' }}">ID</button>

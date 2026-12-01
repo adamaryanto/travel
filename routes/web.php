@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Auth\GoogleController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Admin\LandingContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
@@ -25,6 +27,14 @@ Route::get('/admin/login', [AuthController::class, 'showLoginForm'])->name('admi
 Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.submit');
 Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
+// Login dengan Google (ala RentCar).
+Route::get('auth/google/redirect', [GoogleController::class, 'redirect'])->name('google.redirect');
+Route::get('auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
+
+// Daftar akun admin.
+Route::get('/register', [RegisterController::class, 'show'])->name('register');
+Route::post('/register', [RegisterController::class, 'store'])->name('register.submit');
+
 // Area admin (harus login).
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -33,6 +43,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         ->name('packages.toggle');
     Route::resource('inquiries', AdminInquiryController::class)->only(['index', 'show', 'update']);
     Route::get('accounts', [AccountController::class, 'index'])->name('accounts.index');
+    Route::get('accounts/create', [AccountController::class, 'create'])->name('accounts.create');
     Route::get('accounts/{user}/edit', [AccountController::class, 'edit'])->name('accounts.edit');
     Route::post('accounts', [AccountController::class, 'store'])->name('accounts.store');
     Route::put('accounts/{user}', [AccountController::class, 'update'])->name('accounts.update');

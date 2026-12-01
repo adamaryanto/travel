@@ -17,19 +17,32 @@
             <li class="nav-item">
                 <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
             </li>
-            <li class="nav-item d-none d-sm-inline-block">
-                <a href="{{ route('home') }}" class="nav-link">Lihat situs</a>
+            <li class="nav-item d-none d-md-block">
+                <form action="{{ route('admin.inquiries.index') }}" method="GET" class="admin-search">
+                    <i class="fas fa-search"></i>
+                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama, email, atau paket..." aria-label="Cari inquiry">
+                </form>
             </li>
         </ul>
 
-        <ul class="navbar-nav ml-auto">
+        <ul class="navbar-nav ml-auto align-items-center">
+            <li class="nav-item">
+                <a href="{{ route('admin.inquiries.index') }}" class="nav-link admin-bell" title="Inquiry baru">
+                    <i class="far fa-bell"></i>
+                    @if (($adminNewInquiryCount ?? 0) > 0)
+                        <span class="admin-bell-badge">{{ $adminNewInquiryCount }}</span>
+                    @endif
+                </a>
+            </li>
+            <li class="nav-item admin-user-separator"></li>
             <li class="nav-item dropdown">
                 <a class="nav-link d-flex align-items-center" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
                     <span class="admin-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                    <span class="d-none d-sm-inline-block">
-                        {{ auth()->user()->name }}
+                    <span class="d-none d-sm-inline-block text-left">
+                        <span class="admin-user-name">{{ auth()->user()->name }}</span>
                         <span class="admin-role">Admin</span>
                     </span>
+                    <i class="fas fa-chevron-down admin-user-chevron d-none d-sm-inline-block"></i>
                 </a>
                 <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                     <a href="{{ route('admin.settings.edit') }}" class="dropdown-item">
@@ -49,8 +62,7 @@
 
     <aside class="main-sidebar sidebar-light-primary elevation-0">
         <a href="{{ route('admin.dashboard') }}" class="brand-link">
-            <span class="brand-image img-circle elevation-3 mr-2"><i class="fas fa-paper-plane text-white"></i></span>
-            <span class="brand-text font-weight-light">ValteraTravel</span>
+            <span class="brand-text font-weight-bold">ValteraTravel</span>
         </a>
 
         <div class="sidebar">
@@ -58,7 +70,7 @@
                 <ul class="nav nav-pills nav-sidebar flex-column" role="menu" data-accordion="false">
                     <li class="nav-item">
                         <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                            <i class="nav-icon fas fa-tachometer-alt"></i>
+                            <i class="nav-icon fas fa-th-large"></i>
                             <p>Dashboard</p>
                         </a>
                     </li>
@@ -74,6 +86,7 @@
                             <p>Inquiry</p>
                         </a>
                     </li>
+                    <li class="nav-header">Konfigurasi</li>
                     <li class="nav-item">
                         <a href="{{ route('admin.landing-content.edit') }}" class="nav-link {{ request()->routeIs('admin.landing-content.*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-file-alt"></i>

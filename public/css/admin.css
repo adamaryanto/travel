@@ -546,3 +546,464 @@ body {
 .inquiry-meta dd {
     color: var(--admin-ink);
 }
+
+/* ---- Gaya dashboard ala screenshot RentCar.id (AdminLTE dimodif) ---- */
+
+body {
+    background: #f4f7f6;
+}
+
+.main-header {
+    height: 64px;
+    background: #fff;
+    border-bottom: 1px solid #e6eeeb;
+}
+
+.main-header .navbar-nav .nav-link {
+    color: #415653;
+}
+
+.admin-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 320px;
+    max-width: 38vw;
+    padding: 8px 14px;
+    border: 1px solid #e6eeeb;
+    border-radius: 999px;
+    background: #f1f5f4;
+    color: #8a9997;
+    font-size: 13px;
+}
+
+.admin-search:focus-within {
+    border-color: #0f766e;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+}
+
+.admin-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #10272b;
+    font-size: 13px;
+}
+
+.admin-search input::placeholder {
+    color: #8a9997;
+}
+
+.admin-bell {
+    position: relative;
+    font-size: 18px;
+}
+
+.admin-bell-badge {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: #e5484d;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.admin-user-separator {
+    width: 1px;
+    height: 32px;
+    margin: 0 14px;
+    background: #e6eeeb;
+}
+
+.admin-avatar {
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background: #0f2a3d;
+    color: #fff;
+    font-size: 15px;
+}
+
+.admin-user-name {
+    display: block;
+    color: #10272b;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.admin-user-chevron {
+    margin-left: 8px;
+    color: #8a9997;
+    font-size: 10px;
+}
+
+.main-sidebar {
+    background: #fff;
+}
+
+.brand-link {
+    padding: 18px;
+}
+
+.brand-link .brand-text {
+    color: #0e5f5a;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.sidebar-light-primary .nav-sidebar > .nav-item > .nav-link {
+    margin: 2px 0;
+    border-radius: 10px;
+    padding: 11px 12px;
+}
+
+.sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background: #e2f0ee;
+    color: #0f766e;
+}
+
+.nav-header {
+    padding: 18px 12px 6px;
+    color: #8a9997;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: none;
+}
+
+.content-wrapper {
+    background: #f4f7f6;
+}
+
+.content-header {
+    padding: 28px 0 12px;
+}
+
+.content-header h1 {
+    font-size: 22px;
+}
+
+.card {
+    border-color: #e7efec;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(16, 39, 43, .04);
+}
+
+.card-header {
+    padding: 20px 22px;
+}
+
+.card-title {
+    font-size: 16px;
+}
+
+.admin-card-subtitle {
+    margin-top: 2px;
+    color: #8a9997;
+    font-size: 12px;
+}
+
+.admin-empty {
+    padding: 24px;
+    color: #8a9997;
+    font-size: 14px;
+}
+
+.vt-stat-card .card-body {
+    padding: 22px;
+}
+
+.vt-stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.vt-stat-icon-mint {
+    background: #d8f0e3;
+    color: #1d7a4d;
+}
+
+.vt-stat-icon-slate {
+    background: #e8edf3;
+    color: #5b6b7f;
+}
+
+.vt-stat-icon-lavender {
+    background: #e9e6f8;
+    color: #5b54c7;
+}
+
+.vt-stat-icon-amber {
+    background: #fdf0d5;
+    color: #b7791f;
+}
+
+.vt-stat-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e6f4ec;
+    color: #2f6f4f;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vt-stat-value {
+    margin: 20px 0 2px;
+    color: #10272b;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.vt-stat-label {
+    color: #6b7c7a;
+    font-size: 13px;
+}
+
+.vt-status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 8px;
+}
+
+.vt-status-row:first-child {
+    margin-top: 4px;
+}
+
+.vt-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.vt-status-dot-green {
+    background: #10b981;
+}
+
+.vt-status-dot-grey {
+    background: #cbd5e1;
+}
+
+.vt-status-label {
+    color: #415653;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.vt-status-count {
+    margin-left: auto;
+    color: #10272b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vt-status-bar {
+    height: 8px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: #eef2f0;
+}
+
+.vt-status-bar-green {
+    background: #10b981;
+}
+
+.vt-status-bar-grey {
+    background: #e2e8f0;
+}
+
+.vt-status-summary {
+    display: flex;
+    padding-top: 18px;
+    border-top: 1px solid #eef2f0;
+}
+
+.vt-status-summary-item {
+    flex: 1;
+    text-align: center;
+}
+
+.vt-status-summary-item + .vt-status-summary-item {
+    border-left: 1px solid #eef2f0;
+}
+
+.vt-status-summary-label {
+    display: block;
+    color: #8a9997;
+    font-size: 11px;
+}
+
+.vt-status-summary-value {
+    display: block;
+    margin-top: 4px;
+    color: #10272b;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.vt-status-summary-green {
+    color: #1d7a4d;
+}
+
+@media (max-width: 767px) {
+    .admin-search {
+        display: none;
+    }
+}
+
+/* Tombol aksi di kanan atas card header (mis. Tambah akun). */
+.card-header .card-tools {
+    margin-left: auto;
+}
+
+/* ---- Form ala RentCar: kartu besar membulat, 2 kolom, input abu-abu ---- */
+
+.vt-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: #6b7c7a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vt-back-link:hover {
+    color: #0f766e;
+    text-decoration: none;
+}
+
+.vt-form-card {
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.vt-form-body {
+    padding: 32px;
+}
+
+@media (min-width: 768px) {
+    .vt-form-body {
+        padding: 40px 48px;
+    }
+}
+
+.vt-form-section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.vt-form-section-head h4 {
+    margin: 0;
+    color: #10272b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.vt-form-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.vt-form-section-icon-blue {
+    background: #eaf2fe;
+    color: #2563eb;
+}
+
+.vt-form-section-icon-amber {
+    background: #fdf3e3;
+    color: #b7791f;
+}
+
+.vt-field {
+    margin-bottom: 20px;
+}
+
+.vt-field label {
+    display: block;
+    margin-bottom: 10px;
+    color: #8a9997;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.form-control.vt-input {
+    height: auto;
+    padding: 14px 20px;
+    background: #f4f7f6;
+    border: 1px solid #e6eeeb;
+    border-radius: 16px;
+    color: #10272b;
+    font-weight: 600;
+}
+
+.form-control.vt-input::placeholder {
+    color: #9aaaa7;
+    font-weight: 500;
+}
+
+.form-control.vt-input:focus {
+    background: #fff;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, .10);
+}
+
+.vt-field-error {
+    margin: 8px 0 0 4px;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vt-form-submit {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #eef2f0;
+}
+
+.vt-submit-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    background: #0f766e;
+    border-color: #0f766e;
+    box-shadow: 0 10px 20px rgba(15, 118, 110, .20);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.vt-submit-btn:hover,
+.vt-submit-btn:focus {
+    background: #0b5457;
+    border-color: #0b5457;
+}
