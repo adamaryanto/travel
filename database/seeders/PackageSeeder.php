@@ -1,0 +1,81 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Package;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+class PackageSeeder extends Seeder
+{
+    /**
+     * Paket awal — sama persis dengan landing page sumber
+     * https://frontend-sooty-three-94.vercel.app
+     */
+    public function run(): void
+    {
+        $packages = [
+            [
+                'name' => 'Ubud & Pantai Selatan',
+                'location' => 'Bali',
+                'country' => 'Indonesia',
+                'duration_days' => 5,
+                'price_per_person' => 4850000,
+                'highlights' => 'Sunrise Tegalalang, kelas memasak, Uluwatu',
+                'image_url' => 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
+            ],
+            [
+                'name' => 'Pelayaran Pulau Komodo',
+                'location' => 'Labuan Bajo',
+                'country' => 'Indonesia',
+                'duration_days' => 4,
+                'price_per_person' => 6200000,
+                'highlights' => 'Padar, Pink Beach, Manta Point',
+                'image_url' => 'https://images.unsplash.com/photo-1657788405193-c2039edaad6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
+            ],
+            [
+                'name' => 'Kyoto Klasik & Sakura',
+                'location' => 'Kyoto',
+                'country' => 'Jepang',
+                'duration_days' => 7,
+                'price_per_person' => 18900000,
+                'highlights' => 'Fushimi Inari, Arashiyama, upacara teh',
+                'image_url' => 'https://images.unsplash.com/photo-1624253321171-1be53e12f5f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
+            ],
+            [
+                'name' => 'Oia Senja & Kepulauan',
+                'location' => 'Santorini',
+                'country' => 'Yunani',
+                'duration_days' => 8,
+                'price_per_person' => 31500000,
+                'highlights' => 'Sunset Oia, wine tasting, Fira',
+                'image_url' => 'https://images.unsplash.com/photo-1580502304784-8985b7eb7260?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
+            ],
+            [
+                'name' => 'Sawah Berundak & Air Terjun',
+                'location' => 'Bali',
+                'country' => 'Indonesia',
+                'duration_days' => 3,
+                'price_per_person' => 2900000,
+                'highlights' => 'Jatiluwih, Sekumpul, Munduk',
+                'image_url' => 'https://images.unsplash.com/photo-1558005530-a7958896ec60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
+            ],
+            [
+                'name' => 'Kuil Merah & Danau',
+                'location' => 'Kyoto',
+                'country' => 'Jepang',
+                'duration_days' => 6,
+                'price_per_person' => 16400000,
+                'highlights' => 'Nara, Osaka, Lake Biwa',
+                'image_url' => 'https://images.unsplash.com/photo-1558870832-c8db4b5b47d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
+            ],
+        ];
+
+        foreach ($packages as $package) {
+            Package::firstOrCreate(
+                ['slug' => Str::slug($package['name'])],
+                $package + ['is_active' => true]
+            );
+        }
+    }
+}

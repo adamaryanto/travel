@@ -1,0 +1,44 @@
+<?php
+
+use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\LandingContentController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
+use App\Http\Controllers\Admin\PackageController as AdminPackageController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\PackageController;
+use Illuminate\Support\Facades\Route;
+
+// Landing page publik.
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
+Route::get('/packages/{package}', [PackageController::class, 'show'])->name('packages.show');
+Route::view('/destinations', 'destinations')->name('destinations');
+Route::get('/inquiry', [InquiryController::class, 'create'])->name('inquiry.create');
+Route::post('/inquiry', [InquiryController::class, 'store'])->name('inquiry.store');
+
+// Login admin.
+Route::get('/admin/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
+Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.submit');
+Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
+
+// Area admin (harus login).
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::resource('packages', AdminPackageController::class)->except(['show']);
+    Route::post('packages/{package}/toggle', [AdminPackageController::class, 'toggle'])
+        ->name('packages.toggle');
+    Route::resource('inquiries', AdminInquiryController::class)->only(['index', 'show', 'update']);
+    Route::get('accounts', [AccountController::class, 'index'])->name('accounts.index');
+    Route::get('accounts/{user}/edit', [AccountController::class, 'edit'])->name('accounts.edit');
+    Route::post('accounts', [AccountController::class, 'store'])->name('accounts.store');
+    Route::put('accounts/{user}', [AccountController::class, 'update'])->name('accounts.update');
+    Route::delete('accounts/{user}', [AccountController::class, 'destroy'])->name('accounts.destroy');
+    Route::get('landing-content', [LandingContentController::class, 'edit'])->name('landing-content.edit');
+    Route::put('landing-content', [LandingContentController::class, 'update'])->name('landing-content.update');
+    Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+});
