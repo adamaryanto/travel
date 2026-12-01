@@ -13,7 +13,7 @@ class RegisterController extends Controller
     public function show()
     {
         if (Auth::check()) {
-            return redirect('/admin');
+            return redirect(Auth::user()->isAdmin() ? '/admin' : '/');
         }
 
         return view('admin.auth.register');
@@ -30,12 +30,13 @@ class RegisterController extends Controller
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
+            'role' => 'user',
             'password' => Hash::make($validated['password']),
             'email_verified_at' => now(),
         ]);
 
         Auth::login($user, true);
 
-        return redirect('/admin');
+        return redirect()->route('home');
     }
 }

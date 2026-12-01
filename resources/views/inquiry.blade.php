@@ -28,14 +28,14 @@
         @csrf
         <label class="block">
             <span class="text-sm font-semibold">{{ __('Nama lengkap *') }}</span>
-            <input type="text" name="name" value="{{ old('name') }}" autocomplete="name" required maxlength="100" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 outline-none focus:border-sea focus:ring-2 focus:ring-sea/20">
+            <input type="text" name="name" value="{{ old('name', auth()->user()?->name) }}" autocomplete="name" required maxlength="100" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 outline-none focus:border-sea focus:ring-2 focus:ring-sea/20">
         </label>
 
         <div>
             <div class="grid gap-5 md:grid-cols-2">
                 <label class="block">
                     <span class="text-sm font-semibold">{{ __('Email') }}</span>
-                    <input type="email" name="email" value="{{ old('email') }}" autocomplete="email" maxlength="150" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 outline-none focus:border-sea focus:ring-2 focus:ring-sea/20">
+                    <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" autocomplete="email" maxlength="150" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 outline-none focus:border-sea focus:ring-2 focus:ring-sea/20">
                 </label>
                 <label class="block">
                     <span class="text-sm font-semibold">{{ __('Nomor telepon') }}</span>

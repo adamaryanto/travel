@@ -46,12 +46,34 @@
                     <button type="button" class="lang-btn rounded-full px-3 py-1.5 uppercase transition {{ $locale === 'en' ? 'bg-white text-ink shadow-sm' : ($isHome ? 'text-white/80 hover:text-white' : 'text-ink/60 hover:text-ink') }}" data-lang="en" aria-pressed="{{ $locale === 'en' ? 'true' : 'false' }}">EN</button>
                 </div>
                 @auth
-                    <a href="{{ route('admin.dashboard') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold {{ $isHome ? 'bg-white text-ink hover:bg-sand' : 'bg-coral text-white hover:brightness-95' }}">{{ __('Dashboard') }}</a>
+                    <div id="profile-menu-wrap" style="position: relative;">
+                        <button type="button" id="profile-menu-button" aria-haspopup="true" aria-expanded="false" aria-label="{{ __('Profil') }}" class="flex items-center gap-2 rounded-full p-1.5 pr-3 text-sm font-semibold transition {{ $isHome ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-ink/5 text-ink hover:bg-ink/10' }}">
+                            <span class="grid h-8 w-8 place-items-center rounded-full bg-sea text-white">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            </span>
+                            <span style="max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ auth()->user()->name }}</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+                        </button>
+                        <div id="profile-dropdown" class="hidden" style="position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: #fff; color: #162328; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.14); border: 1px solid rgba(22,35,40,0.08); padding: 8px; z-index: 60;">
+                            <div style="padding: 8px 12px; border-bottom: 1px solid rgba(22,35,40,0.08); margin-bottom: 6px;">
+                                <p class="text-sm font-semibold" style="margin: 0; color: #162328;">{{ auth()->user()->name }}</p>
+                                <p class="text-xs" style="margin: 2px 0 0; color: rgba(22,35,40,0.6); word-break: break-all;">{{ auth()->user()->email }}</p>
+                            </div>
+                            <a href="{{ route('inquiry.history') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-sand" style="text-decoration: none;">{{ __('Riwayat Inquiry') }}</a>
+                            @if (auth()->user()->isAdmin())
+                                <a href="{{ route('admin.dashboard') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-sand" style="text-decoration: none;">{{ __('Dashboard Admin') }}</a>
+                            @endif
+                            <form method="POST" action="{{ route('admin.logout') }}" style="margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(22,35,40,0.08);">
+                                @csrf
+                                <button type="submit" class="block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-coral hover:bg-sand" style="background: transparent; border: 0; cursor: pointer;">{{ __('Log Out') }}</button>
+                            </form>
+                        </div>
+                    </div>
                 @else
                     <a href="{{ route('admin.login') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold border {{ $isHome ? 'border-white/60 text-white hover:bg-white/10' : 'border-ink/15 text-ink hover:bg-sand' }}">{{ __('Login') }}</a>
                     <a href="{{ route('register') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold {{ $isHome ? 'bg-white text-ink hover:bg-sand' : 'bg-sea text-white hover:brightness-95' }}">{{ __('Daftar') }}</a>
                 @endauth
-                <a href="{{ route('inquiry.create') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold {{ $isHome ? 'bg-white text-ink hover:bg-sand' : 'bg-coral text-white hover:brightness-95' }}">{{ __('Kontak') }}</a>
+                {{-- <a href="{{ route('inquiry.create') }}" class="rounded-full px-5 py-2.5 text-sm font-semibold {{ $isHome ? 'bg-white text-ink hover:bg-sand' : 'bg-coral text-white hover:brightness-95' }}">{{ __('Kontak') }}</a> --}}
             </div>
 
             <button type="button" class="md:hidden" aria-label="Menu" aria-expanded="false" id="menu-button">
@@ -63,9 +85,17 @@
             <a href="{{ route('home') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Beranda') }}</a>
             <a href="{{ route('packages.index') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Paket Wisata') }}</a>
             <a href="{{ route('destinations') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Destinasi') }}</a>
-            <a href="{{ route('inquiry.create') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Kontak') }}</a>
+            {{-- <a href="{{ route('inquiry.create') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Kontak') }}</a> --}}
             @auth
-                <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Dashboard') }}</a>
+                <div class="px-3 py-2 text-xs font-semibold text-ink/50">{{ auth()->user()->name }}</div>
+                <a href="{{ route('inquiry.history') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Riwayat Inquiry') }}</a>
+                @if (auth()->user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Dashboard Admin') }}</a>
+                @endif
+                <form method="POST" action="{{ route('admin.logout') }}">
+                    @csrf
+                    <button type="submit" class="block w-full rounded-lg px-3 py-3 text-left font-semibold text-coral hover:bg-sand" style="background: transparent; border: 0; cursor: pointer;">{{ __('Log Out') }}</button>
+                </form>
             @else
                 <a href="{{ route('admin.login') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Login') }}</a>
                 <a href="{{ route('register') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Daftar') }}</a>
@@ -112,6 +142,21 @@
         var open = mobileMenu.classList.toggle('hidden') === false;
         menuButton.setAttribute('aria-expanded', String(open));
     });
+    var profileBtn = document.getElementById('profile-menu-button');
+    var profileDropdown = document.getElementById('profile-dropdown');
+    if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = profileDropdown.classList.toggle('hidden') === false;
+            profileBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('click', function (e) {
+            if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+                profileDropdown.classList.add('hidden');
+                profileBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
     document.querySelectorAll('.lang-btn').forEach(function (button) {
         button.addEventListener('click', function () {
             var lang = button.getAttribute('data-lang');

@@ -39,6 +39,7 @@ class AccountController extends Controller
         User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
+            'role' => 'admin',
             'password' => Hash::make($validated['password']),
             'email_verified_at' => now(),
         ]);

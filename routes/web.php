@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PackageController;
+use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
 // Landing page publik.
@@ -21,6 +22,7 @@ Route::get('/packages/{package}', [PackageController::class, 'show'])->name('pac
 Route::view('/destinations', 'destinations')->name('destinations');
 Route::get('/inquiry', [InquiryController::class, 'create'])->name('inquiry.create');
 Route::post('/inquiry', [InquiryController::class, 'store'])->name('inquiry.store');
+Route::get('/riwayat-inquiry', [InquiryController::class, 'history'])->middleware('auth')->name('inquiry.history');
 
 // Login admin.
 Route::get('/admin/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
@@ -35,8 +37,8 @@ Route::get('auth/google/callback', [GoogleController::class, 'callback'])->name(
 Route::get('/register', [RegisterController::class, 'show'])->name('register');
 Route::post('/register', [RegisterController::class, 'store'])->name('register.submit');
 
-// Area admin (harus login).
-Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+// Area admin (harus login sebagai admin).
+Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdmin::class])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('packages', AdminPackageController::class)->except(['show']);
     Route::post('packages/{package}/toggle', [AdminPackageController::class, 'toggle'])

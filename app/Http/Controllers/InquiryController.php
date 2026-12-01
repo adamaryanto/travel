@@ -15,6 +15,16 @@ class InquiryController extends Controller
         return view('inquiry', compact('packages'));
     }
 
+    public function history()
+    {
+        $inquiries = Inquiry::with('package')
+            ->where('email', auth()->user()->email)
+            ->latest()
+            ->get();
+
+        return view('inquiry-history', compact('inquiries'));
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([

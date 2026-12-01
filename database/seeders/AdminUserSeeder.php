@@ -18,6 +18,7 @@ class AdminUserSeeder extends Seeder
             ['email' => env('ADMIN_EMAIL', 'admin@valtera.test')],
             [
                 'name' => 'Admin ValteraTravel',
+                'role' => 'admin',
                 'password' => Hash::make(env('ADMIN_PASSWORD', 'admin123')),
                 'email_verified_at' => now(),
             ]
