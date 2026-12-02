@@ -2,13 +2,13 @@
 
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
-use App\Http\Controllers\Auth\GoogleController;
-use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Admin\LandingContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
+use App\Http\Controllers\Admin\LandingContentController;
 use App\Http\Controllers\Admin\PackageController as AdminPackageController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Auth\GoogleController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PackageController;
@@ -25,8 +25,8 @@ Route::post('/inquiry', [InquiryController::class, 'store'])->name('inquiry.stor
 Route::get('/riwayat-inquiry', [InquiryController::class, 'history'])->middleware('auth')->name('inquiry.history');
 
 // Login admin.
-Route::get('/admin/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
-Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.submit');
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
+Route::post('/login', [AuthController::class, 'login'])->name('admin.login.submit');
 Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
 // Login dengan Google (ala RentCar).

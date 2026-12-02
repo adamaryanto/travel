@@ -41,7 +41,7 @@ Lalu buka http://localhost:8000
 
 Login admin awal (dari `.env`, **ganti setelah login pertama**):
 
-- URL: http://localhost:8000/admin/login
+- URL: http://localhost:8000/login
 - Email: `admin@valtera.test`
 - Password: `admin123`
 

@@ -11,9 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Login admin bernama admin.login, bukan login — arahkan
+        // Login admin bernama admin.login dengan URL /login — arahkan
         // tamu yang belum login ke halaman login admin.
-        $middleware->redirectGuestsTo('/admin/login');
+        $middleware->redirectGuestsTo('/login');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
