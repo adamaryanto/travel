@@ -25,7 +25,7 @@ class PackageController extends Controller
     {
         $validated = $this->validatePackage($request);
 
-        $validated['slug'] = Str::slug($validated['name']);
+        $validated['slug'] = $this->uniqueSlug($validated['name']);
         $validated['departure_dates'] = $this->parseDepartureDates($validated['departure_dates'] ?? null);
 
         if ($request->hasFile('image')) {
@@ -47,7 +47,7 @@ class PackageController extends Controller
     {
         $validated = $this->validatePackage($request, $package->id);
 
-        $validated['slug'] = Str::slug($validated['name']);
+        $validated['slug'] = $this->uniqueSlug($validated['name'], $package->id);
         $validated['departure_dates'] = $this->parseDepartureDates($validated['departure_dates'] ?? null);
 
         if ($request->hasFile('image')) {
@@ -74,6 +74,21 @@ class PackageController extends Controller
 
         return redirect()->route('admin.packages.index')
             ->with('success', $package->is_active ? 'Paket diaktifkan.' : 'Paket dinonaktifkan.');
+    }
+
+    protected function uniqueSlug(string $name, ?int $ignoreId = null): string
+    {
+        $base = Str::slug($name) ?: 'paket';
+        $slug = $base;
+        $suffix = 2;
+
+        while (Package::where('slug', $slug)
+            ->when($ignoreId, fn ($query) => $query->where('id', '!=', $ignoreId))
+            ->exists()) {
+            $slug = $base.'-'.$suffix++;
+        }
+
+        return $slug;
     }
 
     protected function validatePackage(Request $request, ?int $ignoreId = null): array

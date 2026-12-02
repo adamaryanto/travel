@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login admin — ValteraTravel</title>
+    <title>Login — ValteraTravel</title>
     <link rel="icon" href="{{ asset('favicon.png') }}">
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
 </head>
@@ -27,7 +27,12 @@
                 ValteraTravel
             </div>
 
-            <h1 class="mt-10 text-4xl font-semibold">Login admin</h1>
+            <a href="{{ route('home') }}" class="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-ink/60 hover:text-sea" style="text-decoration: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7-7-7 7 7 7"></path></svg>
+                {{ __('Kembali') }}
+            </a>
+
+            <h1 class="mt-6 text-4xl font-semibold">{{ __('Login') }}</h1>
             <p class="mt-2 text-ink/60">Masuk untuk mengelola paket dan inquiry.</p>
 
             @if ($errors->any())
@@ -76,7 +81,7 @@
 
             <p class="mt-6 text-center text-sm text-ink/60">Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-sea underline-offset-4 hover:underline">Daftar</a></p>
 
-            <p class="mt-4 text-sm text-ink/60"><a href="{{ route('home') }}" class="text-sea underline-offset-4 hover:underline">Kembali ke situs</a></p>
+
         </div>
     </div>
 </div>

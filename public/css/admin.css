@@ -267,6 +267,37 @@
 .alert-success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
 .alert-danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 
+.vt-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    color: #0f6b6e;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.vt-back-link:hover {
+    color: #0b5457;
+    text-decoration: none;
+}
+
+.vt-section-title {
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eef2f0;
+    color: #10272b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.vt-field-error {
+    margin: 6px 0 0;
+    color: #b91c1c;
+    font-size: 12px;
+}
+
 .admin-empty {
     padding: 40px 24px;
     text-align: center;

@@ -59,7 +59,9 @@
                                 <p class="text-sm font-semibold" style="margin: 0; color: #162328;">{{ auth()->user()->name }}</p>
                                 <p class="text-xs" style="margin: 2px 0 0; color: rgba(22,35,40,0.6); word-break: break-all;">{{ auth()->user()->email }}</p>
                             </div>
-                            <a href="{{ route('inquiry.history') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-sand" style="text-decoration: none;">{{ __('Riwayat Inquiry') }}</a>
+                            @if (! auth()->user()->isAdmin())
+                                <a href="{{ route('inquiry.history') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-sand" style="text-decoration: none;">{{ __('Riwayat Inquiry') }}</a>
+                            @endif
                             @if (auth()->user()->isAdmin())
                                 <a href="{{ route('admin.dashboard') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-sand" style="text-decoration: none;">{{ __('Dashboard Admin') }}</a>
                             @endif
@@ -88,7 +90,9 @@
             {{-- <a href="{{ route('inquiry.create') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Kontak') }}</a> --}}
             @auth
                 <div class="px-3 py-2 text-xs font-semibold text-ink/50">{{ auth()->user()->name }}</div>
-                <a href="{{ route('inquiry.history') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Riwayat Inquiry') }}</a>
+                @if (! auth()->user()->isAdmin())
+                    <a href="{{ route('inquiry.history') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Riwayat Inquiry') }}</a>
+                @endif
                 @if (auth()->user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-3 font-medium hover:bg-sand">{{ __('Dashboard Admin') }}</a>
                 @endif
