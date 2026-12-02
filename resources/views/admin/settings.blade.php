@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Pengaturan Akun')
+@section('title', 'Edit Profil')
 
 @section('content')
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title">Pengaturan akun admin</h3>
+        <h3 class="card-title">Edit profil admin</h3>
     </div>
     <form method="POST" action="{{ route('admin.settings.update') }}">
         <div class="card-body">
@@ -41,7 +41,7 @@
             <p class="text-muted"><small>Kosongkan password jika tidak ingin mengubahnya.</small></p>
         </div>
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Simpan perubahan</button>
+            <button type="submit" class="btn btn-primary"><i data-lucide="save" size="16" class="mr-1"></i> Simpan perubahan</button>
         </div>
     </form>
 </div>

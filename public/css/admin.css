@@ -274,6 +274,28 @@
     color: #6b7c7a;
 }
 
+.admin-thumb {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e5ebe8;
+}
+
+.admin-thumb-empty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px dashed #dce4e1;
+    background: #f7faf9;
+    color: #8a9997;
+}
+
 .admin-name {
     font-weight: 600;
     color: #10272b;

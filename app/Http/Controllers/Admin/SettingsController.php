@@ -36,6 +36,6 @@ class SettingsController extends Controller
 
         $user->save();
 
-        return redirect()->route('admin.settings.edit')->with('success', 'Pengaturan akun berhasil disimpan.');
+        return redirect()->route('admin.settings.edit')->with('success', 'Profil berhasil disimpan.');
     }
 }

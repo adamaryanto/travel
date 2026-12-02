@@ -7,7 +7,7 @@
     <div class="card-header">
         <h3 class="card-title">Inquiry dari {{ $inquiry->name }}</h3>
         <div class="card-tools">
-            <a href="{{ route('admin.inquiries.index') }}" class="btn btn-tool"><i class="fas fa-arrow-left mr-1"></i> Kembali</a>
+            <a href="{{ route('admin.inquiries.index') }}" class="btn btn-tool"><i data-lucide="arrow-left" size="16" class="mr-1"></i> Kembali</a>
         </div>
     </div>
     <div class="card-body">

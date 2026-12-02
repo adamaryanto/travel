@@ -17,7 +17,11 @@
             <p class="mt-6 leading-relaxed text-ink/75">{{ __($package->highlights) }}</p>
             <p class="mt-6 text-xs text-ink/50">{{ __('Mulai dari / orang') }}</p>
             <p class="text-3xl font-bold text-sea">Rp {{ number_format($package->price_per_person, 0, ',', '.') }}</p>
-            <a href="{{ route('inquiry.create', ['package' => $package->id]) }}" class="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 font-semibold text-white hover:brightness-95">{{ __('Tanya paket ini') }}</a>
+            @auth
+                <a href="{{ route('inquiry.create', ['package' => $package->id]) }}" class="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 font-semibold text-white hover:brightness-95">{{ __('Tanya paket ini') }}</a>
+            @else
+                <a href="{{ route('admin.login') }}" class="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 font-semibold text-white hover:brightness-95">{{ __('Masuk untuk tanya paket ini') }}</a>
+            @endauth
         </div>
     </div>
 </section>

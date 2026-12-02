@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="vt-form-section-head">
-                    <span class="vt-form-section-icon vt-form-section-icon-blue"><i class="fas fa-user"></i></span>
+                    <span class="vt-form-section-icon vt-form-section-icon-blue"><i data-lucide="user" size="18"></i></span>
                     <h4>Informasi Akun</h4>
                 </div>
 
@@ -26,7 +26,7 @@
 
             <div class="col-md-6">
                 <div class="vt-form-section-head">
-                    <span class="vt-form-section-icon vt-form-section-icon-amber"><i class="fas fa-key"></i></span>
+                    <span class="vt-form-section-icon vt-form-section-icon-amber"><i data-lucide="key-round" size="18"></i></span>
                     <h4>Keamanan</h4>
                 </div>
 
@@ -44,7 +44,7 @@
         </div>
 
         <div class="vt-form-submit">
-            <button type="submit" class="btn btn-primary vt-submit-btn"><i class="fas fa-user-plus mr-2"></i> {{ $submitLabel }}</button>
+            <button type="submit" class="btn btn-primary vt-submit-btn"><i data-lucide="user-plus" size="16" class="mr-2"></i> {{ $submitLabel }}</button>
         </div>
     </div>
 </form>

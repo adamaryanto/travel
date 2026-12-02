@@ -199,7 +199,7 @@
         </div>
     </div>
 
-    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Simpan perubahan</button>
+    <button type="submit" class="btn btn-primary"><i data-lucide="save" size="16" class="mr-1"></i> Simpan perubahan</button>
 </form>
 
 <script>

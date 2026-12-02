@@ -15,7 +15,7 @@
             @include('admin.packages._form', ['package' => $package])
         </div>
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Simpan paket</button>
+            <button type="submit" class="btn btn-primary"><i data-lucide="save" size="16" class="mr-1"></i> Simpan paket</button>
             <a href="{{ route('admin.packages.index') }}" class="btn btn-default ml-2">Batal</a>
         </div>
     </form>

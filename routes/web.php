@@ -20,8 +20,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
 Route::get('/packages/{package}', [PackageController::class, 'show'])->name('packages.show');
 Route::view('/destinations', 'destinations')->name('destinations');
-Route::get('/inquiry', [InquiryController::class, 'create'])->name('inquiry.create');
-Route::post('/inquiry', [InquiryController::class, 'store'])->name('inquiry.store');
+Route::get('/inquiry', [InquiryController::class, 'create'])->middleware('auth')->name('inquiry.create');
+Route::post('/inquiry', [InquiryController::class, 'store'])->middleware('auth')->name('inquiry.store');
 Route::get('/riwayat-inquiry', [InquiryController::class, 'history'])->middleware('auth')->name('inquiry.history');
 
 // Login admin.

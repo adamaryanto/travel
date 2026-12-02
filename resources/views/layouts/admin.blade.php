@@ -65,6 +65,27 @@
             #sidebar.translate-x-0 {
                 transform: translateX(0) !important;
             }
+
+            html, body {
+                height: auto !important;
+                min-height: 100%;
+            }
+
+            body.vt-admin-body {
+                display: block !important;
+                min-height: 100dvh;
+                overflow: visible !important;
+            }
+
+            .vt-admin-shell {
+                overflow: visible !important;
+            }
+
+            main.vt-admin-main {
+                height: auto !important;
+                overflow: visible !important;
+                padding-bottom: calc(2rem + env(safe-area-inset-bottom)) !important;
+            }
         }
         @media (max-width: 639px) {
             .notification-dropdown {
@@ -75,7 +96,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-[#f7f8f8] text-[#10272b] h-screen flex overflow-hidden">
+<body class="bg-[#f7f8f8] text-[#10272b] h-screen flex overflow-hidden vt-admin-body">
 
     <!-- BACKDROP FOR MOBILE -->
     <div id="sidebarBackdrop" class="fixed inset-0 bg-[#10272b]/30 z-40 hidden transition-all duration-300 opacity-0"></div>
@@ -130,12 +151,6 @@
                 <span class="sidebar-text text-transition max-w-[200px] opacity-100 ml-3">Akun Admin</span>
             </a>
 
-            <a href="{{ route('admin.settings.edit') }}"
-               class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'admin-nav-link-active' : '' }}">
-                <i data-lucide="settings" size="20" class="admin-nav-icon"></i>
-                <span class="sidebar-text text-transition max-w-[200px] opacity-100 ml-3">Setelan Web</span>
-            </a>
-
             <div class="pt-4 pb-2 px-3">
                 <span class="sidebar-text text-xs font-medium text-[#8a9997] opacity-100 text-transition">Lainnya</span>
             </div>
@@ -148,7 +163,7 @@
     </aside>
 
     <!-- MAIN CONTENT WRAPPER -->
-    <div class="flex-1 flex flex-col overflow-hidden">
+    <div class="flex-1 flex flex-col overflow-hidden vt-admin-shell">
         <!-- HEADER -->
         <header class="h-16 bg-white border-b border-[#e5ebe8] flex items-center justify-between px-6 z-10 shrink-0 shadow-none">
             <div class="flex items-center gap-4">
@@ -213,7 +228,7 @@
                             <p class="text-xs text-[#8a9997] truncate">{{ auth()->user()->email }}</p>
                         </div>
                         <a href="{{ route('admin.settings.edit') }}" class="flex items-center gap-3 px-3 py-2 text-sm text-[#6b7c7a] hover:text-[#0f6b6e] hover:bg-[#f3f7f5] rounded-lg transition-colors">
-                            <i data-lucide="settings" size="16"></i> Setelan Web
+                            <i data-lucide="user-round" size="16"></i> Edit Profil
                         </a>
                         <div class="border-t border-[#eef2f0] my-1"></div>
                         <form method="POST" action="{{ route('admin.logout') }}">
@@ -228,7 +243,7 @@
         </header>
 
         <!-- CONTENT -->
-        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-[#f7f8f8] p-6 md:p-8">
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-[#f7f8f8] p-6 md:p-8 vt-admin-main">
             @if (! request()->routeIs('admin.dashboard'))
                 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
                     <div>
@@ -337,6 +352,67 @@
             });
         }
     </script>
+
+    <script>
+        document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (typeof Swal === 'undefined') {
+                    return;
+                }
+
+                event.preventDefault();
+                Swal.fire({
+                    title: 'Yakin?',
+                    text: form.dataset.confirm,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#0f6b6e',
+                    cancelButtonColor: '#6b7c7a',
+                    confirmButtonText: 'Ya, lanjutkan',
+                    cancelButtonText: 'Batal'
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
+
+    @if (session('success') || session('error') || $errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (typeof Swal === 'undefined') {
+                    return;
+                }
+
+                @if (session('success'))
+                    Swal.fire({
+                        title: 'Berhasil!',
+                        text: @json(session('success')),
+                        icon: 'success',
+                        confirmButtonColor: '#0f6b6e'
+                    });
+                @endif
+
+                @if (session('error'))
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: @json(session('error'))
+                    });
+                @endif
+
+                @if ($errors->any())
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Periksa kembali isian Anda',
+                        text: @json($errors->first())
+                    });
+                @endif
+            });
+        </script>
+    @endif
     @stack('scripts')
 </body>
 </html>

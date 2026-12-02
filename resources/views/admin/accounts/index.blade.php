@@ -8,7 +8,7 @@
     <div class="card-header d-flex justify-content-between align-items-center">
         <h3 class="card-title mb-0">Daftar akun admin</h3>
         <div class="card-tools ml-auto">
-            <a href="{{ route('admin.accounts.create') }}" class="btn btn-primary"><i class="fas fa-plus mr-1"></i> Tambah akun</a>
+            <a href="{{ route('admin.accounts.create') }}" class="btn btn-primary"><i data-lucide="plus" size="16" class="mr-1"></i> Tambah akun</a>
         </div>
     </div>
     <div class="card-body p-0">
@@ -36,7 +36,7 @@
                             <td>{{ $user->created_at->format('d M Y') }}</td>
                             <td class="text-nowrap text-right">
                                 <a href="{{ route('admin.accounts.edit', $user) }}" class="btn btn-sm btn-outline-secondary">Ubah</a>
-                                <form method="POST" action="{{ route('admin.accounts.destroy', $user) }}" class="d-inline ml-1" onsubmit="return confirm('Hapus akun {{ $user->email }}?');">
+                                <form method="POST" action="{{ route('admin.accounts.destroy', $user) }}" class="d-inline ml-1" data-confirm="Hapus akun {{ $user->email }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>

@@ -157,7 +157,11 @@
     <div class="rounded-3xl bg-sea-dark p-10 text-center text-white md:p-16">
         <h2 class="text-4xl font-semibold">{{ __('Ceritakan rencana Anda') }}</h2>
         <p class="mx-auto mt-3 max-w-lg text-white/85">{{ __('Kirim permintaan informasi dan staf kami akan menghubungi Anda.') }}</p>
-        <a href="{{ route('inquiry.create') }}" class="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 font-semibold text-white hover:brightness-95">{{ __('Kirim inquiry') }}</a>
+        @auth
+            <a href="{{ route('inquiry.create') }}" class="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 font-semibold text-white hover:brightness-95">{{ __('Kirim inquiry') }}</a>
+        @else
+            <a href="{{ route('admin.login') }}" class="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 font-semibold text-white hover:brightness-95">{{ __('Masuk untuk kirim inquiry') }}</a>
+        @endauth
     </div>
 </section>
 @endsection
