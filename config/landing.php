@@ -4,6 +4,11 @@ return [
     'brand' => 'ValteraTravel',
     'logo' => null,
     'hero_image' => 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1800',
+    'budget' => [
+        'min' => 2000000,
+        'max' => 35000000,
+        'step' => 500000,
+    ],
     'destinations' => [
         'kicker' => 'Destinasi',
         'title' => 'Mau ke mana berikutnya?',

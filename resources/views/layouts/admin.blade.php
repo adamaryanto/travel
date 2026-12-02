@@ -170,13 +170,6 @@
                 <button id="sidebarToggle" type="button" class="text-[#6b7c7a] hover:text-[#0f6b6e] focus:outline-none transition-colors p-1.5 hover:bg-[#f3f7f5] rounded-lg">
                     <i data-lucide="menu" size="20"></i>
                 </button>
-                <div class="hidden sm:block ml-2">
-                    <form action="{{ route('admin.inquiries.index') }}" method="GET" class="relative group">
-                        <i data-lucide="search" size="12" class="absolute left-3 top-1/2 -translate-y-1/2 text-[#8a9997] group-focus-within:text-[#0f6b6e] transition-colors"></i>
-                        <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama, email, atau paket..."
-                               class="pl-9 pr-4 py-2 bg-[#f7faf9] border border-[#e5ebe8] rounded-lg text-xs text-[#31423f] placeholder:text-[#8a9997] focus:outline-none focus:bg-white focus:border-[#0f6b6e] focus:ring-2 focus:ring-[#0f6b6e]/10 transition-all w-80 md:w-96">
-                    </form>
-                </div>
             </div>
 
             <div class="flex items-center gap-4">

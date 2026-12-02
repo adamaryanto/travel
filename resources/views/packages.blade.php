@@ -43,7 +43,7 @@
         </div>
     </div>
 
-    <input type="hidden" id="filter-max-price" value="{{ request('max_price', 35000000) }}">
+    <input type="hidden" id="filter-max-price" value="{{ request('max_price', $landing['budget']['max']) }}">
 
     <p class="mt-12 text-sm text-ink/60"><span id="package-count">{{ $packages->count() }}</span> {{ __('paket ditemukan') }}</p>
     <p id="package-empty" class="hidden py-12 text-center text-ink/60">{{ __('Belum ada paket yang cocok.') }}</p>

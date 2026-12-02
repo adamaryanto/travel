@@ -10,5 +10,55 @@
 .active\:scale-\[0\.98\]:active{scale:98%}
 @media (hover:hover){
   .hover\:border-ink\/25:hover{border-color:color-mix(in oklab,var(--color-ink) 25%,transparent)}
-  .hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px var(--tw-shadow-color,rgb(0 0 0/.1)),0 2px 4px -2px var(--tw-shadow-color,rgb(0 0 0/.1));box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}
+  .hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px var(--tw-shadow-color,rgb(0 0 0/.1)),0 2px 4px -2px var(--tw-shadow-color,rgb(0 0 0/.1));box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--ring-offset-shadow,var(--tw-ring-offset-shadow)),var(--tw-ring-shadow),var(--tw-shadow)}
 }
+
+/* Patch langkah perjalanan: reveal saat scroll + garis & pesawat (Motion) */
+.js-motion [data-reveal]{opacity:0;transform:translateY(28px)}
+.vt-steps{position:relative}
+.vt-steps-line{position:absolute;z-index:0;background:rgba(15,107,110,.18);border-radius:999px;pointer-events:none}
+.vt-steps-line-fill{position:absolute;left:0;top:0;background:#0f6b6e;border-radius:999px}
+.vt-steps-plane{position:absolute;z-index:3;display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:#0f6b6e;color:#fff;box-shadow:0 6px 18px rgba(15,107,110,.3);pointer-events:none;will-change:left,top,transform}
+.vt-step{position:relative;z-index:1}
+.vt-step-number{position:relative;z-index:2;border:1px solid rgba(15,107,110,.15);transition:background-color .35s ease,color .35s ease,transform .35s ease,box-shadow .35s ease}
+.vt-step-number.is-active{background:#0f6b6e;color:#fff;border-color:#0f6b6e;transform:scale(1.08);box-shadow:0 0 0 6px rgba(15,107,110,.12)}
+@media (max-width:767px){
+  .vt-step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:start}
+  .vt-step-number{grid-column:1;grid-row:1 / span 2}
+  .vt-step h3{grid-column:2;grid-row:1;margin-top:0 !important}
+  .vt-step p{grid-column:2;grid-row:2;margin-top:4px !important}
+}
+
+/* Kenapa ValteraTravel: kartu ikon */
+.vt-why-grid{display:grid;gap:24px}
+@media (min-width:768px){.vt-why-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vt-why-card{position:relative;overflow:hidden;padding:28px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.vt-why-card:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);box-shadow:0 18px 40px rgba(0,0,0,.15)}
+.vt-why-card::after{content:"";position:absolute;right:-60px;top:-60px;width:150px;height:150px;border-radius:999px;background:rgba(244,162,97,.12);pointer-events:none}
+.vt-why-icon{position:relative;z-index:1;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#f4a261;color:#0f2e2f;box-shadow:0 8px 20px rgba(244,162,97,.25)}
+.vt-why-number{position:absolute;top:20px;right:26px;font-family:var(--font-serif);font-size:42px;line-height:1;color:rgba(255,255,255,.1)}
+.vt-why-card h3,.vt-why-card p{position:relative;z-index:1}
+
+/* FAQ: kartu akordeon bertema */
+.vt-faq-wrap{display:grid;gap:40px;align-items:start}
+@media (min-width:900px){.vt-faq-wrap{grid-template-columns:.8fr 1.2fr;gap:64px}}
+.vt-faq-intro{position:relative}
+.vt-faq-kicker{display:inline-block;padding:6px 14px;border:1px solid rgba(244,162,97,.5);border-radius:999px;color:#f4a261;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.vt-faq-sub{margin-top:16px;max-width:420px;color:rgba(22,35,40,.6);font-size:16px;line-height:1.7}
+.vt-faq-mark{display:block;margin-top:24px;font-family:var(--font-serif);font-size:120px;line-height:.6;color:rgba(244,162,97,.25)}
+.vt-faq-list{display:grid;gap:14px}
+.vt-faq-item{border:1px solid rgba(22,35,40,.08);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(22,35,40,.05);transition:border-color .25s ease,box-shadow .25s ease}
+.vt-faq-item.is-open{border-color:rgba(15,107,110,.35);box-shadow:0 18px 40px rgba(15,107,110,.12)}
+.vt-faq-button{display:flex;width:100%;align-items:center;gap:16px;padding:20px 24px;border:0;background:transparent;text-align:left;color:#162328;cursor:pointer}
+.vt-faq-index{flex-shrink:0;font-family:var(--font-serif);font-size:14px;color:#f4a261}
+.vt-faq-question{flex:1;font-size:16px;font-weight:600;line-height:1.4}
+.vt-faq-toggle{position:relative;display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:999px;background:#eaf3f2;color:#0f6b6e;transition:transform .3s ease,background-color .3s ease,color .3s ease}
+.vt-faq-toggle svg{grid-area:1/1}
+.vt-icon-minus{opacity:0}
+.vt-faq-item.is-open .vt-icon-plus{opacity:0}
+.vt-faq-item.is-open .vt-icon-minus{opacity:1}
+.vt-faq-item.is-open .vt-faq-toggle{transform:rotate(180deg);background:#0f6b6e;color:#fff}
+.vt-faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.vt-faq-item.is-open .vt-faq-answer{max-height:320px}
+.vt-faq-answer-inner{padding:0 24px 22px 64px;color:rgba(22,35,40,.65);font-size:15px;line-height:1.7}
+@media (max-width:640px){.vt-faq-button{padding:18px 16px;gap:12px}.vt-faq-question{font-size:15px}.vt-faq-answer-inner{padding:0 16px 18px}.vt-faq-mark{font-size:80px}}

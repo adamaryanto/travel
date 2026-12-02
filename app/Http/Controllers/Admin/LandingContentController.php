@@ -21,6 +21,9 @@ class LandingContentController extends Controller
             'brand' => ['required', 'string', 'max:100'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'budget.min' => ['required', 'numeric', 'min:0'],
+            'budget.max' => ['required', 'numeric', 'min:0'],
+            'budget.step' => ['required', 'integer', 'min:1'],
             'destinations.kicker' => ['required', 'string', 'max:100'],
             'destinations.title' => ['required', 'string', 'max:150'],
             'destinations.items.*.name' => ['required', 'string', 'max:100'],
@@ -40,6 +43,12 @@ class LandingContentController extends Controller
             'footer.contact_detail' => ['required', 'string', 'max:300'],
             'footer.copyright' => ['required', 'string', 'max:300'],
         ]);
+
+        if ((float) $validated['budget']['max'] <= (float) $validated['budget']['min']) {
+            return back()->withErrors([
+                'budget.max' => 'Budget maksimal harus lebih besar dari budget minimal.',
+            ])->withInput();
+        }
 
         $current = SiteSetting::where('key', 'landing')->first()?->value ?? [];
 

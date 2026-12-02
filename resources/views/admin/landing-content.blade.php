@@ -14,7 +14,7 @@
     $heroSrc = \App\Models\SiteSetting::imageUrl($landing['hero_image'] ?? null);
 @endphp
 
-<form method="POST" action="{{ route('admin.landing-content.update') }}" enctype="multipart/form-data">
+<form method="POST" action="{{ route('admin.landing-content.update') }}" enctype="multipart/form-data" id="landing-form">
     @csrf
     @method('PUT')
 
@@ -49,6 +49,34 @@
                 <small class="form-text text-muted">Ukuran disarankan 1920 × 1080 px (rasio 16:9), maksimal 2 MB.</small>
                 <img id="hero-preview" src="{{ $heroSrc }}" alt="Pratinjau background hero" class="img-thumbnail mt-2" style="max-height: 160px;">
             </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3 class="card-title">Rentang budget pencarian</h3></div>
+        <div class="card-body">
+            <p class="text-muted mb-4">Atur batas minimal, maksimal, dan langkah slider budget di halaman utama.</p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="budget_min">Budget minimal (Rp)</label>
+                        <input type="text" inputmode="numeric" id="budget_min" name="budget[min]" value="{{ number_format((int) (old('budget.min') ?? $landing['budget']['min']), 0, '.', ',') }}" required class="form-control vt-budget-input">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="budget_max">Budget maksimal (Rp)</label>
+                        <input type="text" inputmode="numeric" id="budget_max" name="budget[max]" value="{{ number_format((int) (old('budget.max') ?? $landing['budget']['max']), 0, '.', ',') }}" required class="form-control vt-budget-input">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="budget_step">Langkah (Rp)</label>
+                        <input type="text" inputmode="numeric" id="budget_step" name="budget[step]" value="{{ number_format((int) (old('budget.step') ?? $landing['budget']['step']), 0, '.', ',') }}" required class="form-control vt-budget-input">
+                    </div>
+                </div>
+            </div>
+            <small class="form-text text-muted">Angka ditampilkan dengan koma sebagai pemisah ribuan.</small>
         </div>
     </div>
 
@@ -242,6 +270,22 @@
             var url = URL.createObjectURL(file);
             image.dataset.objectUrl = url;
             image.src = url;
+        });
+    });
+
+    var budgetInputs = document.querySelectorAll('.vt-budget-input');
+    budgetInputs.forEach(function (input) {
+        input.addEventListener('blur', function () {
+            var digits = input.value.replace(/[^0-9]/g, '');
+            if (digits !== '') {
+                input.value = Number(digits).toLocaleString('en-US');
+            }
+        });
+    });
+
+    document.getElementById('landing-form').addEventListener('submit', function () {
+        budgetInputs.forEach(function (input) {
+            input.value = input.value.replace(/,/g, '');
         });
     });
 </script>
