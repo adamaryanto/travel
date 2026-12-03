@@ -45,6 +45,12 @@ class GoogleController extends Controller
                 $user->save();
             }
 
+            if (! $user->is_active) {
+                return redirect()->route('admin.login')->withErrors([
+                    'email' => 'Akun ini sudah diblokir. Hubungi administrator.',
+                ]);
+            }
+
             Auth::login($user, true);
 
             if ($user->isAdmin()) {

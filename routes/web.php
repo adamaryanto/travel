@@ -54,6 +54,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdmin::class])
     Route::resource('inquiries', AdminInquiryController::class)->only(['index', 'show', 'update']);
     Route::post('inquiries/{inquiry}/reply', [AdminInquiryController::class, 'reply'])->name('inquiries.reply');
     Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::post('users/{user}/toggle-block', [UserController::class, 'toggleBlock'])->name('users.toggle-block');
     Route::get('accounts', [AccountController::class, 'index'])->name('accounts.index');
     Route::get('accounts/create', [AccountController::class, 'create'])->name('accounts.create');
     Route::get('accounts/{user}/edit', [AccountController::class, 'edit'])->name('accounts.edit');

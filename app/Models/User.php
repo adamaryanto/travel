@@ -23,6 +23,7 @@ class User extends Authenticatable
         'email',
         'role',
         'provider',
+        'is_active',
         'password',
     ];
 
@@ -50,6 +51,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'is_active' => 'boolean',
             'password' => 'hashed',
         ];
     }
