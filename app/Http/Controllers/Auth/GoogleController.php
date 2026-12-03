@@ -46,8 +46,14 @@ class GoogleController extends Controller
             }
 
             if (! $user->is_active) {
+                $message = 'Akun ini sudah diblokir. Hubungi administrator.';
+
+                if ($user->block_reason) {
+                    $message .= ' Alasan: '.$user->block_reason;
+                }
+
                 return redirect()->route('admin.login')->withErrors([
-                    'email' => 'Akun ini sudah diblokir. Hubungi administrator.',
+                    'email' => $message,
                 ]);
             }
 

@@ -6,6 +6,7 @@
     <title>Login — ValteraTravel</title>
     <link rel="icon" href="{{ asset('favicon.png') }}">
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="bg-white text-ink">
 <div class="grid min-h-screen md:grid-cols-2">
@@ -85,5 +86,19 @@
         </div>
     </div>
 </div>
+@if ($errors->any())
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof Swal === 'undefined') return;
+            Swal.fire({
+                icon: 'error',
+                title: 'Akun diblokir',
+                text: @json($errors->first()),
+                confirmButtonColor: '#0f6b6e',
+                confirmButtonText: 'OK'
+            });
+        });
+    </script>
+@endif
 </body>
 </html>

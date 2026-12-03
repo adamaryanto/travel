@@ -24,6 +24,7 @@ class User extends Authenticatable
         'role',
         'provider',
         'is_active',
+        'block_reason',
         'password',
     ];
 

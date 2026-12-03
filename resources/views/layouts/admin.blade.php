@@ -382,6 +382,58 @@
                 });
             });
         });
+
+        document.querySelectorAll('[data-block-trigger]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var form = button.closest('form');
+                var reasonInput = form.querySelector('.vt-block-reason');
+
+                if (typeof Swal === 'undefined') {
+                    if (button.dataset.active === '1') {
+                        var reason = prompt('Alasan blokir:');
+                        if (! reason) return;
+                        reasonInput.value = reason;
+                    }
+                    form.submit();
+                    return;
+                }
+
+                if (button.dataset.active !== '1') {
+                    Swal.fire({
+                        title: 'Buka blokir ' + button.dataset.name + '?',
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#0f6b6e',
+                        cancelButtonColor: '#6b7c7a',
+                        confirmButtonText: 'Ya, buka blokir',
+                        cancelButtonText: 'Batal'
+                    }).then(function (result) {
+                        if (result.isConfirmed) form.submit();
+                    });
+                    return;
+                }
+
+                Swal.fire({
+                    title: 'Blokir ' + button.dataset.name + '?',
+                    input: 'textarea',
+                    inputPlaceholder: 'Tulis alasan blokir...',
+                    inputAttributes: { maxlength: 500 },
+                    showCancelButton: true,
+                    confirmButtonColor: '#0f6b6e',
+                    cancelButtonColor: '#6b7c7a',
+                    confirmButtonText: 'Blokir',
+                    cancelButtonText: 'Batal',
+                    inputValidator: function (value) {
+                        if (! value || ! value.trim()) return 'Alasan blokir wajib diisi.';
+                    }
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        reasonInput.value = result.value.trim();
+                        form.submit();
+                    }
+                });
+            });
+        });
     </script>
 
     @if (session('success') || session('error') || $errors->any())

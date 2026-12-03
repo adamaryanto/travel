@@ -22,10 +22,17 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             if (! Auth::user()->is_active) {
+                $blockedUser = Auth::user();
                 Auth::logout();
 
+                $message = 'Akun ini sudah diblokir. Hubungi administrator.';
+
+                if ($blockedUser->block_reason) {
+                    $message .= ' Alasan: '.$blockedUser->block_reason;
+                }
+
                 return back()->withErrors([
-                    'email' => 'Akun ini sudah diblokir. Hubungi administrator.',
+                    'email' => $message,
                 ])->onlyInput('email');
             }
 

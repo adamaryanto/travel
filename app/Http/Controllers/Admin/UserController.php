@@ -56,16 +56,34 @@ class UserController extends Controller
             ->with('success', 'User berhasil diubah.');
     }
 
-    public function toggleBlock(User $user)
+    public function toggleBlock(Request $request, User $user)
     {
         if (! $this->isEditable($user)) {
             return redirect()->route('admin.users.index');
         }
 
-        $user->update(['is_active' => ! $user->is_active]);
+        if ($user->is_active) {
+            $validated = $request->validate([
+                'block_reason' => ['required', 'string', 'max:500'],
+            ]);
+
+            $user->update([
+                'is_active' => false,
+                'block_reason' => $validated['block_reason'],
+                'remember_token' => null,
+            ]);
+
+            return redirect()->route('admin.users.index')
+                ->with('success', 'User berhasil diblokir.');
+        }
+
+        $user->update([
+            'is_active' => true,
+            'block_reason' => null,
+        ]);
 
         return redirect()->route('admin.users.index')
-            ->with('success', $user->is_active ? 'User dibuka blokirnya.' : 'User berhasil diblokir.');
+            ->with('success', 'User dibuka blokirnya.');
     }
 
     public function destroy(User $user)

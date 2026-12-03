@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserActive;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Login admin bernama admin.login dengan URL /login — arahkan
         // tamu yang belum login ke halaman login admin.
         $middleware->redirectGuestsTo('/login');
+        $middleware->web(append: [EnsureUserActive::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
