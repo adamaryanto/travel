@@ -124,6 +124,12 @@
                 <p class="mt-2">{{ __($landing['footer']['tagline']) }}</p>
             </div>
             <div class="space-y-1">
+                <p class="font-semibold text-white">{{ __('Kategori') }}</p>
+                @foreach (App\Models\PackageCategory::where('is_active', true)->orderBy('id')->get() as $categoryItem)
+                    <a href="{{ route('packages.category', $categoryItem->slug) }}" class="text-white/70 hover:text-white hover:underline" style="display: block; text-decoration: none;">{{ $categoryItem->name }}</a>
+                @endforeach
+            </div>
+            <div class="space-y-1">
                 <p class="font-semibold text-white">{{ __($landing['footer']['contact_title']) }}</p>
                 <p>{{ __($landing['footer']['contact_detail']) }}</p>
             </div>

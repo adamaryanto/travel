@@ -56,32 +56,68 @@
         </div>
         <a href="{{ route('packages.index') }}" class="font-semibold text-sea hover:underline">{{ __('Lihat semua →') }}</a>
     </div>
-    <div class="mt-12">
-        <p id="search-empty" class="hidden py-24 text-center text-ink/60">{{ __('Belum ada paket yang cocok.') }}</p>
-        <div id="package-grid" class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($packages as $package)
-                <article class="package-card group overflow-hidden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl" data-reveal data-reveal-delay="{{ $loop->iteration * 70 }}" data-keyword="{{ strtolower($package->name . ' ' . $package->location . ' ' . $package->country . ' ' . $package->highlights) }}" data-price="{{ $package->price_per_person }}">
-                    <a href="{{ route('packages.show', $package) }}" class="relative block aspect-[4/3] overflow-hidden">
-                        <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                        <span class="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold">{{ $package->duration_days }} {{ __('hari') }}</span>
-                    </a>
-                    <div class="p-6">
-                        <p class="text-sm text-ink/60">{{ $package->location }}, {{ $package->country }}</p>
-                        <h3 class="mt-2 text-2xl font-semibold">{{ __($package->name) }}</h3>
-                        <p class="mt-1 line-clamp-2 text-sm text-ink/60">{{ __($package->highlights) }}</p>
-                        <div class="mt-6 flex items-end justify-between border-t border-ink/10 pt-5">
-                            <div>
-                                <p class="text-xs text-ink/50">{{ __('Mulai dari / orang') }}</p>
-                                <p class="text-xl font-bold text-sea">Rp {{ number_format($package->price_per_person, 0, ',', '.') }}</p>
-                            </div>
-                            <a href="{{ route('packages.show', $package) }}" class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-sea">{{ __('Lihat detail') }}</a>
+    <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        @foreach ($packages as $package)
+            <article class="package-card group overflow-hidden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl" data-reveal data-reveal-delay="{{ $loop->iteration * 70 }}">
+                <a href="{{ route('packages.show', $package) }}" class="relative block aspect-[4/3] overflow-hidden">
+                    <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    <span class="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold">{{ $package->duration_days }} {{ __('hari') }}</span>
+                </a>
+                <div class="p-6">
+                    <p class="text-sm text-ink/60">{{ __($package->location) }}, {{ __($package->country) }}</p>
+                    <h3 class="mt-2 text-2xl font-semibold">{{ __($package->name) }}</h3>
+                    <p class="mt-1 line-clamp-2 text-sm text-ink/60">{{ __($package->highlights) }}</p>
+                    <div class="mt-6 flex items-end justify-between border-t border-ink/10 pt-5">
+                        <div>
+                            <p class="text-xs text-ink/50">{{ __('Mulai dari / orang') }}</p>
+                            <p class="text-xl font-bold text-sea">Rp {{ number_format($package->price_per_person, 0, ',', '.') }}</p>
                         </div>
+                        <a href="{{ route('packages.show', $package) }}" class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-sea">{{ __('Lihat detail') }}</a>
                     </div>
-                </article>
-            @endforeach
-        </div>
+                </div>
+            </article>
+        @endforeach
     </div>
 </section>
+
+@foreach ($categoryList as $categoryItem)
+    @php($value = $categoryItem->slug)
+    @if ($categories[$value]->isNotEmpty())
+        <section id="paket-{{ $value }}" class="py-20 {{ $loop->even ? 'bg-white' : '' }}">
+            <div class="mx-auto max-w-7xl px-5">
+                <div class="flex flex-wrap items-end justify-between gap-6">
+                    <div data-reveal>
+                        <p class="text-sm font-semibold uppercase tracking-widest text-coral">{{ __('Featured') }} {{ strtoupper($categoryItem->name) }} {{ __('Packages') }}</p>
+                        <h2 class="mt-2 text-4xl font-semibold md:text-5xl">{{ $categoryItem->name }} {{ __('paket pilihan') }}</h2>
+                    </div>
+                    <a href="{{ route('packages.category', $value) }}" class="font-semibold text-sea hover:underline">{{ __('Lihat semua →') }}</a>
+                </div>
+                <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($categories[$value] as $package)
+                        <article class="package-card group overflow-hidden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl" data-reveal data-reveal-delay="{{ $loop->iteration * 70 }}">
+                            <a href="{{ route('packages.show', $package) }}" class="relative block aspect-[4/3] overflow-hidden">
+                                <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                                <span class="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold">{{ $package->duration_days }} {{ __('hari') }}</span>
+                            </a>
+                            <div class="p-6">
+                                <p class="text-sm text-ink/60">{{ __($package->location) }}, {{ __($package->country) }}</p>
+                                <h3 class="mt-2 text-2xl font-semibold">{{ __($package->name) }}</h3>
+                                <p class="mt-1 line-clamp-2 text-sm text-ink/60">{{ __($package->highlights) }}</p>
+                                <div class="mt-6 flex items-end justify-between border-t border-ink/10 pt-5">
+                                    <div>
+                                        <p class="text-xs text-ink/50">{{ __('Mulai dari / orang') }}</p>
+                                        <p class="text-xl font-bold text-sea">Rp {{ number_format($package->price_per_person, 0, ',', '.') }}</p>
+                                    </div>
+                                    <a href="{{ route('packages.show', $package) }}" class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-sea">{{ __('Lihat detail') }}</a>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+@endforeach
 
 <section id="destinasi" class="bg-white py-24">
     <div class="mx-auto max-w-7xl px-5">

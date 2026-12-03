@@ -62,3 +62,11 @@
 .vt-faq-item.is-open .vt-faq-answer{max-height:320px}
 .vt-faq-answer-inner{padding:0 24px 22px 64px;color:rgba(22,35,40,.65);font-size:15px;line-height:1.7}
 @media (max-width:640px){.vt-faq-button{padding:18px 16px;gap:12px}.vt-faq-question{font-size:15px}.vt-faq-answer-inner{padding:0 16px 18px}.vt-faq-mark{font-size:80px}}
+
+/* Kartu kategori paket */
+.vt-category-card{position:relative;display:block;overflow:hidden;padding:24px;border-radius:24px;background:#fff;border:1px solid rgba(22,35,40,.08);box-shadow:0 10px 30px rgba(22,35,40,.05);color:#162328;text-decoration:none;transition:box-shadow .3s ease,border-color .3s ease}
+.vt-category-card:hover{border-color:rgba(15,107,110,.35);box-shadow:0 18px 40px rgba(15,107,110,.12);text-decoration:none;color:#162328}
+.vt-category-card::after{content:"";position:absolute;right:-50px;top:-50px;width:130px;height:130px;border-radius:999px;background:rgba(244,162,97,.12);pointer-events:none}
+.vt-category-number{position:relative;z-index:1;font-family:var(--font-serif);font-size:14px;color:#f4a261}
+.vt-category-card h3,.vt-category-card p,.vt-category-link{position:relative;z-index:1}
+.vt-category-link{display:inline-block;margin-top:18px;font-size:13px;font-weight:700;color:#0f6b6e}

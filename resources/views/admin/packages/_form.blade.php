@@ -19,6 +19,16 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category" name="category" required class="form-control">
+                @foreach (App\Models\PackageCategory::where('is_active', true)->orderBy('id')->pluck('name', 'slug') as $value => $label)
+                    <option value="{{ $value }}" @selected(old('category', $package->category ?? 'inbound') === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
             <label for="duration_days">Durasi (hari)</label>
             <input type="number" id="duration_days" name="duration_days" value="{{ old('duration_days', $package->duration_days) }}" required min="1" max="365" class="form-control">
         </div>

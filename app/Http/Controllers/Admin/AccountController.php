@@ -12,7 +12,7 @@ class AccountController extends Controller
     public function index()
     {
         return view('admin.accounts.index', [
-            'users' => User::orderBy('id')->get(),
+            'users' => User::where('role', 'admin')->orderBy('id')->get(),
         ]);
     }
 

@@ -97,6 +97,7 @@ class PackageController extends Controller
             'name' => ['required', 'string', 'max:150'],
             'location' => ['required', 'string', 'max:100'],
             'country' => ['required', 'string', 'max:100'],
+            'category' => ['required', 'string', 'exists:package_categories,slug'],
             'duration_days' => ['required', 'integer', 'min:1', 'max:365'],
             'highlights' => ['required', 'string', 'max:500'],
             'image' => [$ignoreId ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],

@@ -20,6 +20,7 @@
                         <tr>
                             <th>Paket</th>
                             <th>Lokasi</th>
+                            <th>Kategori</th>
                             <th>Durasi</th>
                             <th>Harga / orang</th>
                             <th>Status</th>
@@ -40,6 +41,7 @@
                                     </div>
                                 </td>
                                 <td>{{ $package->location }}, {{ $package->country }}</td>
+                                <td>{{ $package->categoryLabel() }}</td>
                                 <td>{{ $package->duration_days }} hari</td>
                                 <td>
                                     @if ($package->price_per_person)
@@ -87,7 +89,7 @@
                             <div class="min-w-0 flex-1">
                                 <p class="admin-name" style="word-break: break-word;">{{ $package->name }}</p>
                                 <p class="admin-sub">{{ $package->location }}, {{ $package->country }}</p>
-                                <p class="mt-1 text-xs text-[#6b7c7a]">{{ $package->duration_days }} hari</p>
+                                <p class="mt-1 text-xs text-[#6b7c7a]">{{ $package->categoryLabel() }} · {{ $package->duration_days }} hari</p>
                                 <p class="mt-1 text-sm font-semibold text-[#0f6b6e]">
                                     @if ($package->price_per_person)
                                         Rp {{ number_format($package->price_per_person, 0, ',', '.') }}

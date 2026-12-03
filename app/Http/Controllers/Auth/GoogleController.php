@@ -36,6 +36,7 @@ class GoogleController extends Controller
                     'name' => $googleUser->getName() ?: explode('@', $email)[0],
                     'email' => $email,
                     'role' => 'user',
+                    'provider' => 'google',
                     'password' => Hash::make(Str::random(32)),
                     'email_verified_at' => now(),
                 ]);

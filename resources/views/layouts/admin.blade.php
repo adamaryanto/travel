@@ -126,6 +126,12 @@
                 <span class="sidebar-text text-transition max-w-[200px] opacity-100 ml-3">Paket Wisata</span>
             </a>
 
+            <a href="{{ route('admin.categories.index') }}"
+               class="admin-nav-link {{ request()->routeIs('admin.categories.*') ? 'admin-nav-link-active' : '' }}">
+                <i data-lucide="tags" size="20" class="admin-nav-icon"></i>
+                <span class="sidebar-text text-transition max-w-[200px] opacity-100 ml-3">Kategori Paket</span>
+            </a>
+
             <a href="{{ route('admin.inquiries.index') }}"
                class="admin-nav-link {{ request()->routeIs('admin.inquiries.*') ? 'admin-nav-link-active' : '' }}">
                 <i data-lucide="mail" size="20" class="admin-nav-icon"></i>
@@ -133,6 +139,12 @@
                 @if (($adminNewInquiryCount ?? 0) > 0)
                     <span class="ml-auto min-w-[20px] h-5 px-1.5 text-[10px] font-semibold bg-red-500 text-white rounded-full flex items-center justify-center">{{ $adminNewInquiryCount }}</span>
                 @endif
+            </a>
+
+            <a href="{{ route('admin.users.index') }}"
+               class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'admin-nav-link-active' : '' }}">
+                <i data-lucide="user-round" size="20" class="admin-nav-icon"></i>
+                <span class="sidebar-text text-transition max-w-[200px] opacity-100 ml-3">User</span>
             </a>
 
             <div class="pt-4 pb-2 px-3">

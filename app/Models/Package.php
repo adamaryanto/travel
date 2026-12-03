@@ -12,6 +12,7 @@ class Package extends Model
         'name',
         'location',
         'country',
+        'category',
         'duration_days',
         'highlights',
         'image_url',
@@ -19,6 +20,18 @@ class Package extends Model
         'departure_dates',
         'is_active',
     ];
+
+    public const CATEGORIES = ['inbound', 'outbound', 'biztrip', 'transport'];
+
+    public static function categoryLabels(): array
+    {
+        return [
+            'inbound' => 'Inbound',
+            'outbound' => 'Outbound',
+            'biztrip' => 'Biz Trip',
+            'transport' => 'Transport',
+        ];
+    }
 
     protected $casts = [
         'duration_days' => 'integer',
@@ -40,6 +53,11 @@ class Package extends Model
 
             return asset('storage/'.$value);
         });
+    }
+
+    public function categoryLabel(): string
+    {
+        return PackageCategory::where('slug', $this->category)->value('name') ?? $this->category ?? '—';
     }
 
     public function inquiries()
