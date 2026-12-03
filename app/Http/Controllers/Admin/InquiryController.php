@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\InquiryReply;
 use App\Models\Inquiry;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class InquiryController extends Controller
 {
@@ -45,5 +48,29 @@ class InquiryController extends Controller
 
         return redirect()->route('admin.inquiries.show', $inquiry)
             ->with('success', 'Status inquiry diubah menjadi "'.$validated['status'].'".');
+    }
+
+    public function reply(Request $request, Inquiry $inquiry)
+    {
+        $validated = $request->validate([
+            'reply_message' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $inquiry->update([
+            'reply_message' => $validated['reply_message'],
+            'replied_at' => now(),
+            'status' => Inquiry::STATUS_SELESAI,
+        ]);
+
+        try {
+            Mail::to($inquiry->email)->send(new InquiryReply($inquiry));
+            $message = 'Balasan terkirim ke '.$inquiry->email.'.';
+        } catch (\Throwable $e) {
+            Log::error('Gagal mengirim balasan inquiry: '.$e->getMessage());
+            $message = 'Balasan tersimpan, tetapi email gagal dikirim. Cek log aplikasi.';
+        }
+
+        return redirect()->route('admin.inquiries.show', $inquiry)
+            ->with('success', $message);
     }
 }

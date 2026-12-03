@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\InquiryAutoReply;
+use App\Mail\InquiryNotification;
 use App\Models\Inquiry;
 use App\Models\Package;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class InquiryController extends Controller
 {
@@ -35,7 +39,19 @@ class InquiryController extends Controller
             'message' => ['required', 'string', 'max:2000'],
         ]);
 
-        Inquiry::create($validated);
+        $inquiry = Inquiry::create($validated);
+
+        try {
+            Mail::to(config('mail.inquiry_admin'))->send(new InquiryNotification($inquiry));
+        } catch (\Throwable $e) {
+            Log::error('Gagal mengirim notifikasi inquiry ke admin: '.$e->getMessage());
+        }
+
+        try {
+            Mail::to($inquiry->email)->send(new InquiryAutoReply($inquiry));
+        } catch (\Throwable $e) {
+            Log::error('Gagal mengirim auto-reply inquiry: '.$e->getMessage());
+        }
 
         return redirect()
             ->to(url('/').'#inquiry')

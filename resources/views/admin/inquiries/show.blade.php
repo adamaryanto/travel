@@ -64,4 +64,38 @@
         </form>
     </div>
 </div>
+
+@if ($inquiry->reply_message)
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Balasan terkirim</h3>
+    </div>
+    <div class="card-body">
+        <p class="mb-2 text-muted">
+            Dikirim ke {{ $inquiry->email }}
+            @if ($inquiry->replied_at)
+                pada {{ $inquiry->replied_at->format('d M Y H:i') }} WIB
+            @endif
+        </p>
+        <p class="inquiry-message" style="white-space: pre-line;">{{ $inquiry->reply_message }}</p>
+    </div>
+</div>
+@endif
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">{{ $inquiry->reply_message ? 'Kirim ulang balasan' : 'Balas inquiry' }}</h3>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ route('admin.inquiries.reply', $inquiry) }}">
+            @csrf
+            <div class="form-group">
+                <label for="reply_message">Isi balasan</label>
+                <textarea id="reply_message" name="reply_message" rows="5" maxlength="2000" required class="form-control" placeholder="Tulis balasan untuk {{ $inquiry->name }}...">{{ old('reply_message') }}</textarea>
+                <small class="form-text text-muted">Balasan akan dikirim ke {{ $inquiry->email }} dari alamat email website.</small>
+            </div>
+            <button type="submit" class="btn btn-primary"><i data-lucide="send" size="16" class="mr-1"></i> Kirim balasan</button>
+        </form>
+    </div>
+</div>
 @endsection

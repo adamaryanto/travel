@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Inquiry extends Model
 {
     public const STATUS_BARU = 'baru';
+
     public const STATUS_DIHUBUNGI = 'dihubungi';
+
     public const STATUS_SELESAI = 'selesai';
 
     public static function statuses(): array
@@ -22,6 +24,12 @@ class Inquiry extends Model
         'package_id',
         'message',
         'status',
+        'reply_message',
+        'replied_at',
+    ];
+
+    protected $casts = [
+        'replied_at' => 'datetime',
     ];
 
     public function package()

@@ -16,6 +16,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    'inquiry_admin' => env('INQUIRY_ADMIN_EMAIL', env('ADMIN_EMAIL', 'admin@valtera.test')),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
