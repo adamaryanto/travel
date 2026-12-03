@@ -83,7 +83,7 @@ class PackageSeeder extends Seeder
                 'duration_days' => 3,
                 'price_per_person' => 4500000,
                 'highlights' => 'Ruang meeting, team building, akomodasi',
-                'image_url' => 'https://images.unsplash.com/photo-1581502731280-0ae9b758faf3?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=900',
+                'image_url' => 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
             ],
             [
                 'name' => 'Conference & Gala Dinner Bali',
@@ -93,7 +93,7 @@ class PackageSeeder extends Seeder
                 'duration_days' => 4,
                 'price_per_person' => 7800000,
                 'highlights' => 'Venue konferensi, gala dinner, workshop',
-                'image_url' => 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=900',
+                'image_url' => 'https://images.unsplash.com/photo-1558005530-a7958896ec60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
             ],
             [
                 'name' => 'Corporate Retreat Kyoto',
@@ -103,7 +103,7 @@ class PackageSeeder extends Seeder
                 'duration_days' => 5,
                 'price_per_person' => 16500000,
                 'highlights' => 'Meeting room, retreat, city tour',
-                'image_url' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=900',
+                'image_url' => 'https://images.unsplash.com/photo-1558870832-c8db4b5b47d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
             ],
             [
                 'name' => 'Airport Transfer & City Tour',
@@ -113,7 +113,7 @@ class PackageSeeder extends Seeder
                 'duration_days' => 1,
                 'price_per_person' => 350000,
                 'highlights' => 'Sopir berpengalaman, mobil AC, airport pickup',
-                'image_url' => 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=900',
+                'image_url' => 'https://images.unsplash.com/photo-1657788405193-c2039edaad6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
             ],
             [
                 'name' => 'Fast Boat Labuan Bajo',
@@ -123,7 +123,7 @@ class PackageSeeder extends Seeder
                 'duration_days' => 1,
                 'price_per_person' => 1200000,
                 'highlights' => 'Fast boat, hotel pickup, penumpang & bagasi',
-                'image_url' => 'https://images.unsplash.com/photo-1692726538032-101fabe2e5ac?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=900',
+                'image_url' => 'https://images.unsplash.com/photo-1580502304784-8985b7eb7260?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
             ],
             [
                 'name' => 'Private Tour Driver Bali',
@@ -133,7 +133,7 @@ class PackageSeeder extends Seeder
                 'duration_days' => 2,
                 'price_per_person' => 850000,
                 'highlights' => 'Mobil pribadi, itinerary fleksibel, lokal guide',
-                'image_url' => 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=900',
+                'image_url' => 'https://images.unsplash.com/photo-1624253321171-1be53e12f5f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900',
             ],
         ];
 
