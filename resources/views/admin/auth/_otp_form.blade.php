@@ -4,7 +4,7 @@
     $activeSeconds = $lockSeconds > 0 ? $lockSeconds : $seconds;
     $initialLabel = $activeSeconds > 0 ? sprintf('%02d:%02d', floor($activeSeconds / 60), $activeSeconds % 60) : 'Kirim OTP';
 @endphp
-<form method="POST" action="{{ route('verification.verify') }}" class="mt-8 grid gap-5">
+<form method="POST" action="{{ route('verification.verify') }}" novalidate class="mt-8 grid gap-5">
     @csrf
     <label class="block">
         <span class="text-sm font-semibold">Kode OTP (6 digit)</span>
