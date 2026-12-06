@@ -119,6 +119,8 @@ class VerificationController extends Controller
             Log::error('Gagal mengirim ulang OTP verifikasi: '.$e->getMessage());
         }
 
+        $request->session()->forget('errors');
+
         return back()->with('success', 'Kode OTP baru sudah dikirim ke email Anda.');
     }
 
