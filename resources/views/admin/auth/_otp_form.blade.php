@@ -10,7 +10,7 @@
         <span class="text-sm font-semibold">Kode OTP (6 digit)</span>
         <div class="mt-1.5 flex gap-3">
             <input type="text" name="otp" inputmode="numeric" maxlength="6" required autocomplete="one-time-code" value="{{ old('otp') }}" placeholder="000000" class="min-w-0 flex-1 rounded-xl border border-ink/15 bg-white px-4 py-3 tracking-widest outline-none focus:border-sea focus:ring-2 focus:ring-sea/20">
-            <button type="submit" id="otp-resend" formaction="{{ route('verification.resend') }}" data-seconds="{{ $activeSeconds }}" data-locked="{{ $lockSeconds > 0 ? '1' : '0' }}" @if ($activeSeconds > 0) disabled @endif class="shrink-0 rounded-xl border border-sea/30 px-4 py-3 text-sm font-semibold text-sea transition hover:bg-sand disabled:cursor-not-allowed disabled:opacity-60">{{ $initialLabel }}</button>
+            <button type="submit" id="otp-resend" formaction="{{ route('verification.resend') }}" formnovalidate data-seconds="{{ $activeSeconds }}" data-locked="{{ $lockSeconds > 0 ? '1' : '0' }}" @if ($activeSeconds > 0) disabled @endif class="shrink-0 rounded-xl border border-sea/30 px-4 py-3 text-sm font-semibold text-sea transition hover:bg-sand disabled:cursor-not-allowed disabled:opacity-60">{{ $initialLabel }}</button>
         </div>
     </label>
     @if ($lockSeconds > 0)
