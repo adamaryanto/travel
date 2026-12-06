@@ -36,6 +36,15 @@ class AuthController extends Controller
                 ])->onlyInput('email');
             }
 
+            if (! Auth::user()->isAdmin() && ! Auth::user()->email_verified_at) {
+                $unverifiedUser = Auth::user();
+                Auth::logout();
+                $request->session()->put('pending_verification_user_id', $unverifiedUser->id);
+
+                return redirect()->route('verification.notice')
+                    ->with('error', 'Email belum diverifikasi. Masukkan kode OTP yang sudah dikirim.');
+            }
+
             $request->session()->regenerate();
 
             if (Auth::user()->isAdmin()) {

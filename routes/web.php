@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PackageController;
@@ -43,6 +44,10 @@ Route::get('auth/google/callback', [GoogleController::class, 'callback'])->name(
 // Daftar akun admin.
 Route::get('/register', [RegisterController::class, 'show'])->name('register');
 Route::post('/register', [RegisterController::class, 'store'])->name('register.submit');
+Route::get('/verify-email', [VerificationController::class, 'show'])->name('verification.notice');
+Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
+Route::post('/verify-email/resend', [VerificationController::class, 'resend'])->name('verification.resend');
+Route::get('/verify-email/reset', [VerificationController::class, 'reset'])->name('verification.reset');
 
 // Area admin (harus login sebagai admin).
 Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdmin::class])->group(function () {

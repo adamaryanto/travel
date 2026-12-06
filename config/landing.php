@@ -25,6 +25,9 @@ return [
             ['title' => 'Harga per orang yang jelas', 'description' => 'Harga setiap paket tampil terbuka sehingga mudah dibandingkan.'],
             ['title' => 'Jadwal keberangkatan terbaru', 'description' => 'Lihat tanggal keberangkatan aktif langsung di halaman paket.'],
             ['title' => 'Konsultasi langsung dengan staf', 'description' => 'Kirim inquiry, lalu staf kami menghubungi Anda untuk tindak lanjut.'],
+            ['title' => 'Pemandu lokal berpengalaman', 'description' => 'Kenalan lebih dekat dengan budaya dan destinasi bersama pemandu yang tahu seluk-beluknya.'],
+            ['title' => 'Kelompok kecil, pengalaman besar', 'description' => 'Perjalanan intimate dengan lebih banyak perhatian dan pengalaman bersama.'],
+            ['title' => 'Pemesanan tanpa ribet', 'description' => 'Proses konsultasi sederhana dan fleksibel sesuai kebutuhan Anda.'],
         ],
     ],
     'steps' => [

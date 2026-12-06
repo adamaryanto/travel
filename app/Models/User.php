@@ -23,8 +23,13 @@ class User extends Authenticatable
         'email',
         'role',
         'provider',
+        'email_verified_at',
         'is_active',
         'block_reason',
+        'email_otp',
+        'email_otp_expires_at',
+        'otp_requests',
+        'otp_locked_until',
         'password',
     ];
 
@@ -53,6 +58,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'is_active' => 'boolean',
+            'email_otp_expires_at' => 'datetime',
+            'otp_locked_until' => 'datetime',
             'password' => 'hashed',
         ];
     }

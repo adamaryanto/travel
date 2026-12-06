@@ -145,27 +145,35 @@
     </div>
 </section>
 
-<section id="kenapa" class="bg-sea-dark py-20 text-white">
-    <div class="mx-auto max-w-7xl px-5">
-        <h2 class="max-w-xl text-4xl font-semibold md:text-5xl" data-reveal>{{ __($landing['why']['title']) }}</h2>
-        <div class="vt-why-grid mt-12">
+<section id="kenapa" class="bg-white py-24">
+    <div class="mx-auto max-w-5xl px-5">
+        <h2 class="vt-why-title" data-reveal>{{ __($landing['why']['title']) }}</h2>
+        <div class="vt-why-grid mt-16">
             @foreach ($landing['why']['items'] as $item)
-                <article class="vt-why-card" data-reveal data-reveal-delay="{{ $loop->iteration * 90 }}">
+                <article class="vt-why-card" data-reveal data-reveal-delay="{{ $loop->iteration * 70 }}">
                     <span class="vt-why-icon" aria-hidden="true">
                         @switch($loop->iteration)
                             @case(1)
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-9-9V4a1 1 0 0 1 1-1h9l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-9-9V4a1 1 0 0 1 1-1h9l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
                                 @break
                             @case(2)
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
+                                @break
+                            @case(3)
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="2" y="14" width="4" height="6" rx="2"></rect><rect x="18" y="14" width="4" height="6" rx="2"></rect><path d="M20 20a4 4 0 0 1-4 2h-2"></path></svg>
+                                @break
+                            @case(4)
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg>
+                                @break
+                            @case(5)
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                                 @break
                             @default
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="2" y="14" width="4" height="6" rx="2"></rect><rect x="18" y="14" width="4" height="6" rx="2"></rect><path d="M20 20a4 4 0 0 1-4 2h-2"></path></svg>
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
                         @endswitch
                     </span>
-                    <span class="vt-why-number" aria-hidden="true">0{{ $loop->iteration }}</span>
-                    <h3 class="mt-5 text-2xl font-semibold">{{ __($item['title']) }}</h3>
-                    <p class="mt-2 text-white/70">{{ __($item['description']) }}</p>
+                    <h3 class="vt-why-name">{{ __($item['title']) }}</h3>
+                    <p class="vt-why-desc">{{ __($item['description']) }}</p>
                 </article>
             @endforeach
         </div>
