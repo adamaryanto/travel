@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Inquiry;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +24,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (! app()->environment('local')) {
+            URL::forceScheme('https');
+        }
+
         $locale = request('lang', $_COOKIE['lang'] ?? 'id');
         $locale = in_array($locale, ['id', 'en'], true) ? $locale : 'id';
         app()->setLocale($locale);
