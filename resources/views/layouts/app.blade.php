@@ -183,7 +183,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
 @stack('scripts')
 </body>
 </html>

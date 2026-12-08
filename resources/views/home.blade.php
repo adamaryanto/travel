@@ -360,7 +360,7 @@
 
     function activate() {
         if (stopScroll) {
-            stopScroll();
+            stopScroll.stop();
             stopScroll = null;
         }
 
