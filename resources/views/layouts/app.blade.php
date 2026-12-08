@@ -178,9 +178,17 @@
     var scrollTop = document.getElementById('scroll-top');
     window.addEventListener('scroll', function () {
         scrollTop.classList.toggle('hidden', window.scrollY < 300);
+        try { sessionStorage.setItem('vtScrollTop', String(window.scrollY)); } catch (e) {}
     });
     scrollTop.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener('load', function () {
+        try {
+            var saved = parseInt(sessionStorage.getItem('vtScrollTop') || '0', 10);
+            if (saved > 0) window.scrollTo(0, saved);
+            sessionStorage.removeItem('vtScrollTop');
+        } catch (e) {}
     });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
