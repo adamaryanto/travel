@@ -175,6 +175,7 @@
             window.location.reload();
         });
     });
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
     var scrollTop = document.getElementById('scroll-top');
     window.addEventListener('scroll', function () {
         scrollTop.classList.toggle('hidden', window.scrollY < 300);
