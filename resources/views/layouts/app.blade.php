@@ -28,14 +28,20 @@
 
         (function () {
             var key = 'vtScroll:' + location.pathname;
+            var cancelled = false;
 
             try {
                 history.scrollRestoration = 'manual';
-                var saved = parseInt(sessionStorage.getItem(key) || '0', 10);
 
                 function restore() {
+                    if (cancelled) return;
+                    var saved = parseInt(sessionStorage.getItem(key) || '0', 10);
                     if (saved > 0) window.scrollTo(0, saved);
                 }
+
+                ['wheel', 'touchstart', 'keydown'].forEach(function (event) {
+                    window.addEventListener(event, function () { cancelled = true; }, { passive: true });
+                });
 
                 document.addEventListener('DOMContentLoaded', function () {
                     requestAnimationFrame(restore);
@@ -43,6 +49,9 @@
 
                 window.addEventListener('load', function () {
                     requestAnimationFrame(restore);
+                    [100, 600, 1500, 2500].forEach(function (delay) {
+                        setTimeout(restore, delay);
+                    });
                 });
 
                 function save() {
