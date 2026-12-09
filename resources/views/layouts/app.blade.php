@@ -25,6 +25,35 @@
                 }
             }, 500);
         });
+
+        (function () {
+            var key = 'vtScroll:' + location.pathname;
+
+            try {
+                history.scrollRestoration = 'manual';
+                var saved = parseInt(sessionStorage.getItem(key) || '0', 10);
+
+                function restore() {
+                    if (saved > 0) window.scrollTo(0, saved);
+                }
+
+                document.addEventListener('DOMContentLoaded', function () {
+                    requestAnimationFrame(restore);
+                });
+
+                window.addEventListener('load', function () {
+                    requestAnimationFrame(restore);
+                });
+
+                window.addEventListener('scroll', function () {
+                    sessionStorage.setItem(key, String(window.scrollY));
+                }, { passive: true });
+
+                window.addEventListener('beforeunload', function () {
+                    sessionStorage.setItem(key, String(window.scrollY));
+                });
+            } catch (e) {}
+        })();
     </script>
 </head>
 <body>
@@ -185,7 +214,6 @@
             window.location.reload();
         });
     });
-    try { history.scrollRestoration = 'auto'; } catch (e) {}
     var scrollTop = document.getElementById('scroll-top');
     window.addEventListener('scroll', function () {
         scrollTop.classList.toggle('hidden', window.scrollY < 300);
