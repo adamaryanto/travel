@@ -18,45 +18,6 @@
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <script>
         document.documentElement.classList.add('js-motion');
-
-        (function () {
-            var key = 'vtScroll:' + location.pathname;
-            var cancelled = false;
-
-            try {
-                history.scrollRestoration = 'manual';
-
-                function restore() {
-                    if (cancelled) return;
-                    var saved = parseInt(sessionStorage.getItem(key) || '0', 10);
-                    if (saved > 0) window.scrollTo(0, saved);
-                }
-
-                ['wheel', 'touchstart', 'keydown'].forEach(function (event) {
-                    window.addEventListener(event, function () { cancelled = true; }, { passive: true });
-                });
-
-                document.addEventListener('DOMContentLoaded', function () {
-                    requestAnimationFrame(restore);
-                });
-
-                window.addEventListener('load', function () {
-                    requestAnimationFrame(restore);
-                    [100, 600, 1500, 2500].forEach(function (delay) {
-                        setTimeout(restore, delay);
-                    });
-                });
-
-                function save() {
-                    if (window.scrollY > 0) {
-                        sessionStorage.setItem(key, String(window.scrollY));
-                    }
-                }
-
-                window.addEventListener('pagehide', save);
-                window.addEventListener('beforeunload', save);
-            } catch (e) {}
-        })();
     </script>
 </head>
 <body>
