@@ -268,26 +268,29 @@
 </script>
 <script>
 (function () {
-    if (typeof Motion === 'undefined') return;
-
-    var animate = Motion.animate;
-    var inView = Motion.inView;
-    var scroll = Motion.scroll;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
 
-    inView('[data-reveal]', function (element) {
-        var delay = Number(element.getAttribute('data-reveal-delay') || 0) / 1000;
-        if (reduce) {
-            element.style.opacity = '1';
-            element.style.transform = 'none';
-            return;
-        }
-        animate(element, { opacity: [0, 1], y: [28, 0] }, {
-            duration: 0.65,
-            delay: delay,
-            ease: 'easeOut'
+    if (reduce || ! ('IntersectionObserver' in window)) {
+        reveals.forEach(function (element) {
+            element.classList.add('is-revealed');
         });
-    });
+    } else {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (! entry.isIntersecting) return;
+
+                var element = entry.target;
+                element.style.transitionDelay = (Number(element.getAttribute('data-reveal-delay') || 0)) + 'ms';
+                element.classList.add('is-revealed');
+                observer.unobserve(element);
+            });
+        }, { rootMargin: '0px 0px -5% 0px', threshold: 0.05 });
+
+        reveals.forEach(function (element) {
+            observer.observe(element);
+        });
+    }
 
     var section = document.getElementById('vt-steps');
     if (! section) return;
@@ -299,9 +302,7 @@
     var plane = section.querySelector('.vt-steps-plane');
     var desktop = window.matchMedia('(min-width: 768px)');
     var points = null;
-    var progress = 0;
     var activeIndex = -1;
-    var stopScroll = null;
 
     function measure() {
         return circles.map(function (circle) {
@@ -319,8 +320,16 @@
         });
     }
 
-    function render(value) {
-        progress = Math.min(1, Math.max(0, value));
+    function progress() {
+        var rect = section.getBoundingClientRect();
+        var viewport = window.innerHeight || document.documentElement.clientHeight;
+        var distance = rect.height + viewport * 0.55;
+        var passed = viewport * 0.8 - rect.top;
+        return Math.min(1, Math.max(0, passed / distance));
+    }
+
+    function render() {
+        var value = progress();
         if (! points) points = measure();
         var first = points[0];
         var last = points[points.length - 1];
@@ -330,9 +339,9 @@
             line.style.top = first.y + 'px';
             line.style.width = Math.max(0, last.x - first.x) + 'px';
             line.style.height = '2px';
-            fill.style.width = (progress * 100) + '%';
+            fill.style.width = (value * 100) + '%';
             fill.style.height = '100%';
-            plane.style.left = (first.x + (last.x - first.x) * progress) + 'px';
+            plane.style.left = (first.x + (last.x - first.x) * value) + 'px';
             plane.style.top = first.y + 'px';
             plane.style.transform = 'translate(-50%, -50%) rotate(45deg)';
         } else {
@@ -341,13 +350,13 @@
             line.style.width = '2px';
             line.style.height = Math.max(0, last.y - first.y) + 'px';
             fill.style.width = '100%';
-            fill.style.height = (progress * 100) + '%';
+            fill.style.height = (value * 100) + '%';
             plane.style.left = first.x + 'px';
-            plane.style.top = (first.y + (last.y - first.y) * progress) + 'px';
+            plane.style.top = (first.y + (last.y - first.y) * value) + 'px';
             plane.style.transform = 'translate(-50%, -50%) rotate(135deg)';
         }
 
-        var index = Math.round(progress * (steps.length - 1));
+        var index = Math.round(value * (steps.length - 1));
         if (index !== activeIndex) {
             activeIndex = index;
             circles.forEach(function (circle, i) {
@@ -356,37 +365,27 @@
         }
     }
 
-    function activate() {
-        if (stopScroll) {
-            stopScroll.stop();
-            stopScroll = null;
-        }
+    var ticking = false;
 
-        points = measure();
-        render(progress);
-
-        if (reduce) {
-            render(1);
-            return;
-        }
-
-        stopScroll = scroll(function (p) { render(p); }, {
-            target: section,
-            offset: ['start 80%', 'end 25%']
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+            render();
+            ticking = false;
         });
     }
 
-    activate();
-    desktop.addEventListener('change', activate);
-
+    points = measure();
+    render();
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', function () {
         points = measure();
-        render(progress);
-    });
-
+        render();
+    }, { passive: true });
     window.addEventListener('load', function () {
         points = measure();
-        render(progress);
+        render();
     });
 })();
 </script>

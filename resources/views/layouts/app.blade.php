@@ -18,13 +18,6 @@
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <script>
         document.documentElement.classList.add('js-motion');
-        window.addEventListener('load', function () {
-            setTimeout(function () {
-                if (typeof Motion === 'undefined') {
-                    document.documentElement.classList.remove('js-motion');
-                }
-            }, 500);
-        });
 
         (function () {
             var key = 'vtScroll:' + location.pathname;
@@ -232,7 +225,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
 @stack('scripts')
 </body>
 </html>

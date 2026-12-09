@@ -15,7 +15,8 @@
 
 /* Patch langkah perjalanan: reveal saat scroll + garis & pesawat (Motion) */
 html,body{overflow-anchor:none}
-.js-motion [data-reveal]{opacity:0;transform:translateY(28px)}
+.js-motion [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.js-motion [data-reveal].is-revealed{opacity:1;transform:none}
 .vt-steps{position:relative}
 .vt-steps-line{position:absolute;z-index:0;background:rgba(15,107,110,.18);border-radius:999px;pointer-events:none}
 .vt-steps-line-fill{position:absolute;left:0;top:0;background:#0f6b6e;border-radius:999px}
