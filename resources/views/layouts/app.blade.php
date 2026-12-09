@@ -45,13 +45,14 @@
                     requestAnimationFrame(restore);
                 });
 
-                window.addEventListener('scroll', function () {
-                    sessionStorage.setItem(key, String(window.scrollY));
-                }, { passive: true });
+                function save() {
+                    if (window.scrollY > 0) {
+                        sessionStorage.setItem(key, String(window.scrollY));
+                    }
+                }
 
-                window.addEventListener('beforeunload', function () {
-                    sessionStorage.setItem(key, String(window.scrollY));
-                });
+                window.addEventListener('pagehide', save);
+                window.addEventListener('beforeunload', save);
             } catch (e) {}
         })();
     </script>
