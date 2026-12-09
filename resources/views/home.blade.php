@@ -275,8 +275,6 @@
     var scroll = Motion.scroll;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.documentElement.classList.add('js-motion');
-
     inView('[data-reveal]', function (element) {
         var delay = Number(element.getAttribute('data-reveal-delay') || 0) / 1000;
         if (reduce) {

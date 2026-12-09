@@ -16,6 +16,16 @@
     <meta name="description" content="{{ __('Jelajahi destinasi dan paket wisata, lalu kirim permintaan informasi. Tim kami akan menghubungi Anda dengan penawaran yang sesuai.') }}">
     <link rel="icon" href="{{ asset('favicon.png') }}">
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
+    <script>
+        document.documentElement.classList.add('js-motion');
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                if (typeof Motion === 'undefined') {
+                    document.documentElement.classList.remove('js-motion');
+                }
+            }, 500);
+        });
+    </script>
 </head>
 <body>
 <div class="min-h-screen">
@@ -175,21 +185,13 @@
             window.location.reload();
         });
     });
-    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    try { history.scrollRestoration = 'auto'; } catch (e) {}
     var scrollTop = document.getElementById('scroll-top');
     window.addEventListener('scroll', function () {
         scrollTop.classList.toggle('hidden', window.scrollY < 300);
-        try { sessionStorage.setItem('vtScrollTop', String(window.scrollY)); } catch (e) {}
     });
     scrollTop.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    window.addEventListener('load', function () {
-        try {
-            var saved = parseInt(sessionStorage.getItem('vtScrollTop') || '0', 10);
-            if (saved > 0) window.scrollTo(0, saved);
-            sessionStorage.removeItem('vtScrollTop');
-        } catch (e) {}
     });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
